@@ -1,2 +1,8 @@
 html, body { margin: 0; background: #FAF9F6; }
 .dc-root { container-type: inline-size; }
+
+.back-to-top{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));z-index:900;width:48px;height:48px;border-radius:999px;border:0;background:#18181B;color:#FAF9F6;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 14px rgba(24,24,27,.22);transition:opacity .2s ease,transform .2s ease}
+.back-to-top[data-show="0"]{opacity:0;transform:translateY(10px);pointer-events:none}
+.back-to-top:hover{background:#3F3F46}
+.back-to-top:focus-visible{outline:2px solid #1D4ED8;outline-offset:3px}
+@media (prefers-reduced-motion: reduce){.back-to-top{transition:none}}

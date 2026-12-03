@@ -1,5 +1,6 @@
 import { notFound } from 'next/navigation';
 import DanStrana from '../../../../components/dc/DanStrana';
+import ScrollActiveDay from '../../../../components/ScrollActiveDay';
 import { DAYS, BLOG_BASE, SITE_URL } from '../../../../lib/routes';
 import { meta, dayImage, JsonLd } from '../../../../lib/seo';
 
@@ -32,6 +33,7 @@ export default async function Page({ params }) {
         isPartOf: { '@type': 'Blog', name: 'Hodočašće u Egipat', url: SITE_URL + BLOG_BASE },
       }} />
       <DanStrana day={d.n} />
+      <ScrollActiveDay />
     </>
   );
 }

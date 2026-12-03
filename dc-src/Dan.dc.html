@@ -23,7 +23,7 @@ body{margin:0}
       <a href="Egipat.dc.html#ruta" style="flex: 0 0 auto; display: inline-flex; align-items: center; min-height: 44px; padding-right: 12px; border-right: 1px solid #E4E4E7; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; color: #52525B; text-decoration: none">Svi dani</a>
       <div style="flex: 1 1 auto; min-width: 0; overflow-x: auto; display: flex; gap: 6px">
         <sc-for list="{{ chips }}" as="c" hint-placeholder-count="10">
-          <a href="{{ c.href }}" aria-label="{{ c.aria }}" style="{{ c.style }}">{{ c.label }}</a>
+          <a href="{{ c.href }}" aria-label="{{ c.aria }}" aria-current="{{ c.cur }}" data-day-chip="{{ c.label }}" style="{{ c.style }}">{{ c.label }}</a>
         </sc-for>
       </div>
     </div>
@@ -996,7 +996,7 @@ class Component extends DCLogic {
     const href = (x) => 'Dan-' + pad(x) + '.dc.html';
     const chipBase = 'flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; min-width: 44px; height: 44px; border-radius: 999px; font-family: \'JetBrains Mono\', ui-monospace, monospace; font-size: 13px; text-decoration: none; ';
     const chips = DAYS.map((x, i) => ({
-      label: pad(i + 1), href: href(i + 1),
+      label: pad(i + 1), href: href(i + 1), cur: i + 1 === n ? 'page' : undefined,
       aria: 'Dan ' + (i + 1) + ': ' + x.s + (i + 1 === n ? ' (trenutni)' : ''),
       style: chipBase + (i + 1 === n ? 'background: #18181B; color: #FAF9F6' : 'color: #3F3F46; border: 1px solid #E4E4E7')
     }));

@@ -4,6 +4,7 @@ import ScrollActiveDay from '../../../../components/ScrollActiveDay';
 import BackToTop from '../../../../components/BackToTop';
 import PlyrVideos from '../../../../components/PlyrVideos';
 import LightboxFx from '../../../../components/LightboxFx';
+import DayToc from '../../../../components/DayToc';
 import { DAYS, BLOG_BASE, SITE_URL } from '../../../../lib/routes';
 import { meta, dayImage, JsonLd } from '../../../../lib/seo';
 
@@ -40,6 +41,7 @@ export default async function Page({ params }) {
       <BackToTop />
       <PlyrVideos />
       <LightboxFx />
+      <DayToc />
     </>
   );
 }

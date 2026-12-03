@@ -144,9 +144,41 @@ function el(n, scope, ctx) {
   return '<' + tag + (attrs ? ' ' + attrs : '') + '>' + children(n, scope, ctx) + '</' + tag + '>';
 }
 
+
+// Boje u stilovima idu kroz CSS promenljive (var(--fg-xxxxxx, #XXXXXX)), da bi tamna tema
+// mogla da ih zameni u app/globals.css. Vrsta zavisi od svojstva: tekst, pozadina ili ivica.
+const KIND = (prop) => /^(color|fill|stroke|caret-color)$/.test(prop) ? 'fg'
+  : /^background/.test(prop) ? 'bg'
+  : /^(border|outline|text-decoration|column-rule)/.test(prop) ? 'bd' : null;
+function themeColors(src) {
+  // Crteži (mape, ilustracije) u <svg> ostaju u svetlim bojama; tematizuju se samo stilovi oko njih.
+  return src.split(/(<svg[\s\S]*?<\/svg>)/).map((part) => part.startsWith('<svg') ? part : themeStyles(part)).join('');
+}
+function themeStyles(src) {
+  return src.replace(/([a-z-]+)(\s*:\s*)([^;"'{}<>\n]*?#[0-9A-Fa-f]{6}\b[^;"'{}<>\n]*)/g, (m, prop, sep, val) => {
+    const k = KIND(prop);
+    if (!k) return m;
+    return prop + sep + val.replace(/#([0-9A-Fa-f]{6})\b/g, (h, x) => `var(--${k}-${x.toLowerCase()}, #${x})`);
+  });
+}
+
+// Mesto za prekidač teme u zaglavlju svake stranice.
+const SLOT = '<span data-theme-slot="1" style="display: inline-flex; align-items: center"></span>';
+function addThemeSlot(src) {
+  const hs = src.indexOf('<header'), he = src.indexOf('</header>', hs);
+  if (hs < 0 || he < 0) return src;
+  const head = src.slice(hs, he);
+  const ni = head.lastIndexOf('</nav>');
+  if (ni >= 0) return src.slice(0, hs + ni) + SLOT + src.slice(hs + ni);
+  // Zaglavlje bez <nav>: poslednji link i prekidač idu zajedno desno.
+  const ai = head.lastIndexOf('<a ');
+  return src.slice(0, hs + ai) + '<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px">' + src.slice(hs + ai, he) + SLOT + '</div>' + src.slice(he);
+}
 function convert(file, compName, patch) {
   let src = fs.readFileSync(path.join(SRC, file), 'utf8');
   if (patch) src = patch(src);
+  if (file !== 'Dan.dc.html') src = addThemeSlot(src);
+  src = themeColors(src);
   src = replaceBlobs(src);
   const si = src.indexOf('<script type="text/x-dc"');
   const tpl = src.slice(0, si);

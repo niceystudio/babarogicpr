@@ -87,3 +87,6 @@ html, body { margin: 0; background: var(--bg-faf9f6, #FAF9F6); color-scheme: lig
 /* Traka sa danima: skroluje se prstom, bez vidljive trake za skrol */
 .day-chips{scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch}
 .day-chips::-webkit-scrollbar{display:none}
+
+/* Stranica „O meni“ je privremeno sakrivena (ne briše se): linkovi i sekcija na početnoj se ne prikazuju. */
+.about-hidden{display:none !important}

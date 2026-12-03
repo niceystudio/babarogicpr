@@ -3,6 +3,7 @@ import DanStrana from '../../../../components/dc/DanStrana';
 import ScrollActiveDay from '../../../../components/ScrollActiveDay';
 import BackToTop from '../../../../components/BackToTop';
 import PlyrVideos from '../../../../components/PlyrVideos';
+import LightboxFx from '../../../../components/LightboxFx';
 import { DAYS, BLOG_BASE, SITE_URL } from '../../../../lib/routes';
 import { meta, dayImage, JsonLd } from '../../../../lib/seo';
 
@@ -38,6 +39,7 @@ export default async function Page({ params }) {
       <ScrollActiveDay />
       <BackToTop />
       <PlyrVideos />
+      <LightboxFx />
     </>
   );
 }

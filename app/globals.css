@@ -83,3 +83,7 @@ html, body { margin: 0; background: var(--bg-faf9f6, #FAF9F6); color-scheme: lig
 @media (prefers-reduced-motion: reduce){.toc-side,.toc-bar,.toc-fill,.toc-bar-prog{transition:none}.toc-sheet,.toc-sheet-wrap{animation:none}}
 [data-toc-content] section[id]{scroll-margin-top:24px}
 @media (max-width:1199px){[data-toc-content] section[id]{scroll-margin-top:68px}}
+
+/* Traka sa danima: skroluje se prstom, bez vidljive trake za skrol */
+.day-chips{scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch}
+.day-chips::-webkit-scrollbar{display:none}

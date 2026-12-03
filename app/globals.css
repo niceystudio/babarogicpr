@@ -35,3 +35,16 @@ html, body { margin: 0; background: var(--bg-faf9f6, #FAF9F6); color-scheme: lig
 
 /* Galerija je uvek tamna: u njoj važe originalne (svetle) boje dugmića i opisa, bez obzira na temu. */
 [role="dialog"][aria-label="Fotografija u većem formatu"]{--fg-18181b:#18181B;--bg-faf9f6:#FAF9F6;--fg-e4e4e7:#E4E4E7;--fg-d4d4d8:#D4D4D8}
+
+/* Dugme „Idi na vrh“: na računaru sa natpisom, u tamnoj temi svetlo da se jasno vidi */
+.back-to-top-label{display:none}
+@media (min-width: 768px){
+  .back-to-top{width:auto;padding:0 20px 0 16px;gap:8px;font-family:Inter,-apple-system,BlinkMacSystemFont,sans-serif;font-size:15px;font-weight:500}
+  .back-to-top-label{display:inline}
+}
+:root[data-theme="dark"] .back-to-top{background:#ECEAE4;color:#18181B;border-color:transparent;box-shadow:0 4px 18px rgba(0,0,0,.5)}
+:root[data-theme="dark"] .back-to-top:hover{background:#FFFFFF}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]) .back-to-top{background:#ECEAE4;color:#18181B;border-color:transparent;box-shadow:0 4px 18px rgba(0,0,0,.5)}
+  :root:not([data-theme="light"]) .back-to-top:hover{background:#FFFFFF}
+}

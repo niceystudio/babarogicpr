@@ -28,6 +28,7 @@ export default function BackToTop() {
       <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <path d="M12 19V5M5 12l7-7 7 7" />
       </svg>
+      <span className="back-to-top-label">Idi na vrh</span>
     </button>
   );
 }

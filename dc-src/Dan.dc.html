@@ -683,7 +683,7 @@ body{margin:0}
             <p style="{{ p.style }}">{{ p.t }}</p>
           </sc-if>
           <sc-if value="{{ p.isFoto }}" hint-placeholder-val="{{ false }}">
-            <figure style="margin: 12px 0 8px; display: flex; flex-direction: column; gap: 10px">
+            <figure style="{{ p.figStyle }}">
               <div style="{{ p.grid }}">
                 <sc-for list="{{ p.fotos }}" as="f" hint-placeholder-count="1">
                   <button type="button" onClick="{{ f.open }}" aria-label="Otvori fotografiju u većem formatu: {{ f.alt }}" style="display: block; width: 100%; padding: 0; margin: 0; border: 0; background: none; cursor: zoom-in; border-radius: 6px">
@@ -723,7 +723,7 @@ body{margin:0}
             <p style="margin: 0; white-space: pre-line">{{ p.pre }}<a href="{{ p.href }}" target="_blank" rel="noopener" style="color: #1D4ED8; text-decoration: underline; text-decoration-color: #C9D3E8; text-underline-offset: 4px">{{ p.lt }}</a>{{ p.post }}</p>
           </sc-if>
           <sc-if value="{{ p.isLoop }}" hint-placeholder-val="{{ false }}">
-            <figure style="margin: 12px 0 8px; display: flex; flex-direction: column; gap: 10px; max-width: 440px">
+            <figure style="margin: 12px auto 8px; width: 100%; display: flex; flex-direction: column; gap: 10px; max-width: 440px">
               <video src="{{ p.vSrc }}" poster="{{ p.vPoster }}" autoPlay="{{ true }}" muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" preload="metadata" onLoadedData="{{ p.vStart }}" onClick="{{ p.vToggle }}" aria-label="{{ p.vLabel }}" style="{{ p.vLoopStyle }}"></video>
               <sc-if value="{{ p.hasCap }}" hint-placeholder-val="{{ false }}">
                 <figcaption style="font-size: 14px; line-height: 1.5; color: #52525B">{{ p.cap }}</figcaption>
@@ -743,7 +743,7 @@ body{margin:0}
             </figure>
           </sc-if>
           <sc-if value="{{ p.isFoto }}" hint-placeholder-val="{{ false }}">
-            <figure style="margin: 12px 0 8px; display: flex; flex-direction: column; gap: 10px">
+            <figure style="{{ p.figStyle }}">
               <div style="{{ p.grid }}">
                 <sc-for list="{{ p.fotos }}" as="f" hint-placeholder-count="1">
                   <button type="button" onClick="{{ f.open }}" aria-label="Otvori fotografiju u većem formatu: {{ f.alt }}" style="display: block; width: 100%; padding: 0; margin: 0; border: 0; background: none; cursor: zoom-in; border-radius: 6px">
@@ -757,7 +757,7 @@ body{margin:0}
             </figure>
           </sc-if>
           <sc-if value="{{ p.isYt }}" hint-placeholder-val="{{ false }}">
-            <figure style="margin: 12px 0 8px; display: flex; flex-direction: column; gap: 10px">
+            <figure style="{{ p.ytFig }}">
               <p style="margin: 0; display: flex; align-items: center; gap: 8px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; color: #8A4F17">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 L6 9 H2 V15 H6 L11 19 Z"></path><path d="M15.5 8.5 a5 5 0 0 1 0 7"></path><path d="M19 5 a10 10 0 0 1 0 14"></path></svg>
                 <span>Video · YouTube · sa zvukom</span>
@@ -1014,7 +1014,7 @@ class Component extends DCLogic {
             const v = VIDEOS[t.slice(7)];
             const loop = v[5] === 'loop';
             const vh = v[5] === 'h';
-            return { ...base, isVideo: !loop, isLoop: loop, vFig: 'margin: 12px 0 8px; display: flex; flex-direction: column; gap: 10px; max-width: ' + (vh ? '100%' : '440px'), vLoopStyle: 'display: block; width: 100%; aspect-ratio: ' + (v[6] || '9 / 16') + '; object-fit: cover; border-radius: 6px; background: #18181B; cursor: pointer', vStyle: 'display: block; width: 100%; aspect-ratio: ' + (vh ? '16 / 9' : '9 / 16') + '; object-fit: cover; border-radius: 6px; background: #18181B', vSrc: v[0], vPoster: v[1], vLabel: v[2], cap: v[3], hasCap: !!v[3], vDur: v[4],
+            return { ...base, isVideo: !loop, isLoop: loop, vFig: 'margin: 12px auto 8px; width: 100%; display: flex; flex-direction: column; gap: 10px; max-width: ' + (vh ? '100%' : '440px'), vLoopStyle: 'display: block; width: 100%; aspect-ratio: ' + (v[6] || '9 / 16') + '; object-fit: cover; border-radius: 6px; background: #18181B; cursor: pointer', vStyle: 'display: block; width: 100%; aspect-ratio: ' + (vh ? '16 / 9' : '9 / 16') + '; object-fit: cover; border-radius: 6px; background: #18181B', vSrc: v[0], vPoster: v[1], vLabel: v[2], cap: v[3], hasCap: !!v[3], vDur: v[4],
               vStart: (e) => { const el = e && e.currentTarget; if (!el) return; el.muted = true; const pr = el.play && el.play(); if (pr && pr.catch) pr.catch(() => {}); },
               vToggle: (e) => { const el = e && e.currentTarget; if (!el) return; el.muted = true; if (el.paused) { const pr = el.play(); if (pr && pr.catch) pr.catch(() => {}); } else el.pause(); } };
           }
@@ -1023,7 +1023,7 @@ class Component extends DCLogic {
           if (t.startsWith('§YT§')) {
             const y = YT[t.slice(4)];
             const on = !!(this.state && this.state.yt === y[0]);
-            return { ...base, isYt: true, ytBox: 'position: relative; width: 100%; ' + (y[4] === 'v' ? 'aspect-ratio: 9 / 16; max-width: 340px' : 'aspect-ratio: 16 / 9') + '; border-radius: 6px; overflow: hidden; background: #18181B', ytOn: on, ytOff: !on, ytEmbed: 'https://www.youtube-nocookie.com/embed/' + y[0] + '?autoplay=1&rel=0&playsinline=1', ytPlay: () => this.setState({ ...(this.state || {}), yt: y[0] }), ytHref: 'https://youtu.be/' + y[0], ytPoster: y[1], ytLabel: y[2], cap: y[3], hasCap: !!y[3] };
+            return { ...base, isYt: true, ytFig: 'margin: 12px auto 8px; width: 100%; display: flex; flex-direction: column; gap: 10px' + (y[4] === 'v' ? '; max-width: 340px' : ''), ytBox: 'position: relative; width: 100%; ' + (y[4] === 'v' ? 'aspect-ratio: 9 / 16; max-width: 340px' : 'aspect-ratio: 16 / 9') + '; border-radius: 6px; overflow: hidden; background: #18181B', ytOn: on, ytOff: !on, ytEmbed: 'https://www.youtube-nocookie.com/embed/' + y[0] + '?autoplay=1&rel=0&playsinline=1', ytPlay: () => this.setState({ ...(this.state || {}), yt: y[0] }), ytHref: 'https://youtu.be/' + y[0], ytPoster: y[1], ytLabel: y[2], cap: y[3], hasCap: !!y[3] };
           }
           if (t.startsWith('§SCHED§')) return { ...base, isSched: true, rows: t.slice(7).split('\n').map((r) => ({ time: r.split('|')[0], txt: r.split('|')[1] })) };
           if (t.startsWith('§FOTO§')) {
@@ -1044,8 +1044,9 @@ class Component extends DCLogic {
             const allH = codes.every((c) => PHOTOS[c][3] !== 'v');
             const grid = codes.length > 1
               ? 'display: grid; grid-template-columns: repeat(' + codes.length + ', minmax(0, 1fr)); gap: 8px'
-              : 'display: grid; grid-template-columns: minmax(0, 1fr)' + (allH ? '' : '; max-width: 440px');
-            return { ...base, isFoto: true, fotos, cap, hasCap: !!cap, grid };
+              : 'display: grid; grid-template-columns: minmax(0, 1fr)';
+            const figStyle = 'margin: 12px auto 8px; width: 100%; display: flex; flex-direction: column; gap: 10px' + (codes.length === 1 && !allH ? '; max-width: 440px' : '');
+            return { ...base, isFoto: true, fotos, cap, hasCap: !!cap, grid, figStyle };
           }
           const lm = t.match(/^(.*?)\[\[(.+?)\|(.+?)\]\](.*)$/s);
           if (lm) return { ...base, isLinkText: true, pre: lm[1], lt: lm[2], href: lm[3], post: lm[4] };

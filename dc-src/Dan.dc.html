@@ -736,7 +736,7 @@ body{margin:0}
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 L6 9 H2 V15 H6 L11 19 Z"></path><path d="M15.5 8.5 a5 5 0 0 1 0 7"></path><path d="M19 5 a10 10 0 0 1 0 14"></path></svg>
                 <span>Video · {{ p.vDur }} · sa zvukom</span>
               </p>
-              <video src="{{ p.vSrc }}" poster="{{ p.vPoster }}" controls="{{ true }}" playsInline="{{ true }}" preload="none" aria-label="{{ p.vLabel }}" style="{{ p.vStyle }}"></video>
+              <video data-plyr="{{ p.vRatio }}" src="{{ p.vSrc }}" poster="{{ p.vPoster }}" controls="{{ true }}" playsInline="{{ true }}" preload="none" aria-label="{{ p.vLabel }}" style="{{ p.vStyle }}"></video>
               <sc-if value="{{ p.hasCap }}" hint-placeholder-val="{{ false }}">
                 <figcaption style="font-size: 14px; line-height: 1.5; color: #52525B">{{ p.cap }}</figcaption>
               </sc-if>
@@ -1014,7 +1014,7 @@ class Component extends DCLogic {
             const v = VIDEOS[t.slice(7)];
             const loop = v[5] === 'loop';
             const vh = v[5] === 'h';
-            return { ...base, isVideo: !loop, isLoop: loop, vFig: 'margin: 12px auto 8px; width: 100%; display: flex; flex-direction: column; gap: 10px; max-width: ' + (vh ? '100%' : '440px'), vLoopStyle: 'display: block; width: 100%; aspect-ratio: ' + (v[6] || '9 / 16') + '; object-fit: cover; border-radius: 6px; background: #18181B; cursor: pointer', vStyle: 'display: block; width: 100%; aspect-ratio: ' + (vh ? '16 / 9' : '9 / 16') + '; object-fit: cover; border-radius: 6px; background: #18181B', vSrc: v[0], vPoster: v[1], vLabel: v[2], cap: v[3], hasCap: !!v[3], vDur: v[4],
+            return { ...base, isVideo: !loop, isLoop: loop, vFig: 'margin: 12px auto 8px; width: 100%; display: flex; flex-direction: column; gap: 10px; max-width: ' + (vh ? '100%' : '440px'), vLoopStyle: 'display: block; width: 100%; aspect-ratio: ' + (v[6] || '9 / 16') + '; object-fit: cover; border-radius: 6px; background: #18181B; cursor: pointer', vRatio: vh ? '16:9' : '9:16', vStyle: 'display: block; width: 100%; aspect-ratio: ' + (vh ? '16 / 9' : '9 / 16') + '; object-fit: cover; border-radius: 6px; background: #18181B', vSrc: v[0], vPoster: v[1], vLabel: v[2], cap: v[3], hasCap: !!v[3], vDur: v[4],
               vStart: (e) => { const el = e && e.currentTarget; if (!el) return; el.muted = true; const pr = el.play && el.play(); if (pr && pr.catch) pr.catch(() => {}); },
               vToggle: (e) => { const el = e && e.currentTarget; if (!el) return; el.muted = true; if (el.paused) { const pr = el.play(); if (pr && pr.catch) pr.catch(() => {}); } else el.pause(); } };
           }

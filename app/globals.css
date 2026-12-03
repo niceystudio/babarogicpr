@@ -6,3 +6,7 @@ html, body { margin: 0; background: #FAF9F6; }
 .back-to-top:hover{background:#3F3F46}
 .back-to-top:focus-visible{outline:2px solid #1D4ED8;outline-offset:3px}
 @media (prefers-reduced-motion: reduce){.back-to-top{transition:none}}
+
+/* Plyr plejer: boje sajta, zaobljene ivice kao kod fotografija */
+.plyr{--plyr-color-main:#B4541A;--plyr-video-background:#18181B;--plyr-font-family:Inter,-apple-system,BlinkMacSystemFont,sans-serif;--plyr-control-radius:6px;border-radius:6px;width:100%}
+.plyr video{object-fit:cover}

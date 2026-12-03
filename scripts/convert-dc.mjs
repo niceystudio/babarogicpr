@@ -172,6 +172,7 @@ function addThemeSlot(src) {
   if (ni >= 0) return src.slice(0, hs + ni) + SLOT + src.slice(hs + ni);
   // Zaglavlje bez <nav>: poslednji link i prekidač idu zajedno desno.
   const ai = head.lastIndexOf('<a ');
+  if (ai <= head.indexOf('<a ')) return src.slice(0, he) + SLOT + src.slice(he);
   return src.slice(0, hs + ai) + '<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px">' + src.slice(hs + ai, he) + SLOT + '</div>' + src.slice(he);
 }
 function convert(file, compName, patch) {
@@ -221,5 +222,7 @@ for (const [name, comp] of Object.entries(PAGES)) convert(name + '.dc.html', com
 // Okvir stranice dana (zaglavlje + dan + futer), napravljen od Dan-01 omotača sa brojem dana kao parametrom.
 convert('Dan-01.dc.html', 'DanStrana', (s) => s
   .replace('day="{{ 1 }}"', 'day="{{ day }}"')
+  // Link „Egipat: deset dana hodočašća“ u zaglavlju je suvišan (traka sa danima ima „Svi dani“).
+  .replace(/\s*<a href="Egipat\.dc\.html" style="[^"]*">Egipat: deset dana hodočašća<\/a>/, '')
   .replace(/renderVals\(\) \{ return \{\}; \}/, 'renderVals() { return { day: this.props.day }; }'));
 console.log('dc: prevedeno', Object.keys(PAGES).length + 1, 'komponenti');

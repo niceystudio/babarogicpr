@@ -10,7 +10,7 @@
 <x-dc>
 <helmet>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;subset=latin-ext&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&amp;family=Inter:wght@400;500;600&amp;subset=latin-ext&amp;display=swap" rel="stylesheet">
 <style>
 body{margin:0;background:#FAF9F6}
 html{scroll-behavior:smooth}
@@ -68,7 +68,7 @@ a.row:hover{background:#F6F1E7}
           <img class="ph" src="/_blob/a846a7fab825736ea24801668a6d1f2c" alt="Palme i zvonici Manastira Svetog Antonija iznad oaze, sa planinama u pozadini" style="display: block; width: 100%; height: 100%; object-fit: cover">
         </div>
         <div style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
-          <p style="margin: 0; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #8A4F17">Putopis · 7–16. novembar 2026 · Egipat, 10 dana</p>
+          <p style="margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #8A4F17; font-weight: 600">Putopis · 7–16. novembar 2026 · Egipat, 10 dana</p>
           <h3 class="feat-t" style="margin: 0; font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: clamp(1.8rem, 3.4cqi, 2.6rem); line-height: 1.15; letter-spacing: -0.02em; color: #18181B">Egipat: deset dana hodočašća od Kaira do Sinaja</h3>
           <p style="margin: 0; max-width: 50ch; color: #3F3F46">Od koptskih crkava starog Kaira i manastira Svetog Antonija u pustinji, preko Svete Katarine i noćnog uspona na Mojsijevu goru, do Aleksandrije i Svetog Mine.</p>
           <span style="font-size: 16px; font-weight: 500; color: #1D4ED8">Pročitaj putopis <span class="arr">→</span></span>
@@ -80,13 +80,13 @@ a.row:hover{background:#F6F1E7}
           <sc-if value="{{ p.live }}" hint-placeholder-val="{{ false }}">
             <a class="row" href="{{ p.href }}" style="display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 24px; align-items: baseline; padding: 18px 8px; border-bottom: 1px solid #D9CDB5; text-decoration: none; color: inherit">
               <span style="font-family: Newsreader, Georgia, serif; font-size: 21px; line-height: 1.3; color: #18181B">{{ p.title }} <span class="arr" style="color: #8A4F17">→</span></span>
-              <span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #6B6457; white-space: nowrap">{{ p.cat }} · {{ p.date }}</span>
+              <span style="font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #6B6457; white-space: nowrap; font-weight: 600">{{ p.cat }} · {{ p.date }}</span>
             </a>
           </sc-if>
           <sc-if value="{{ p.soon }}" hint-placeholder-val="{{ true }}">
             <div style="display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 24px; align-items: baseline; padding: 18px 8px; border-bottom: 1px solid #D9CDB5">
               <span style="font-family: Newsreader, Georgia, serif; font-size: 21px; line-height: 1.3; color: #9A917F">{{ p.title }}</span>
-              <span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #9A917F; white-space: nowrap">{{ p.cat }} · {{ p.date }}</span>
+              <span style="font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #9A917F; white-space: nowrap; font-weight: 600">{{ p.cat }} · {{ p.date }}</span>
             </div>
           </sc-if>
         </sc-for>
@@ -96,13 +96,13 @@ a.row:hover{background:#F6F1E7}
 
   <section id="o-meni" style="max-width: 1120px; margin: 0 auto; padding: clamp(56px, 8cqi, 88px) clamp(20px, 5cqi, 32px)">
     <div style="border-top: 1px solid #E4E4E7; padding-top: 40px; display: flex; flex-wrap: wrap; gap: 16px 48px">
-      <h2 style="flex: 1 1 160px; margin: 0; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #8A4F17">O meni</h2>
+      <h2 style="flex: 1 1 160px; margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; font-size: 13px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #8A4F17">O meni</h2>
       <p style="flex: 999 1 520px; min-width: 0; max-width: 62ch; margin: 0; font-family: Newsreader, Georgia, serif; font-size: clamp(20px, 2.2cqi, 23px); line-height: 1.5">Senior Product Manager u agenciji Nicey Studio. Pomažem timovima i klijentima da dobru ideju pretvore u jasan plan i proizvod koji ima smisla. Više o mom putu pročitaj na stranici <a class="lnk" href="OMeni.dc.html">O meni</a> ili na mom <a class="lnk" href="https://www.linkedin.com/in/babarogicp" target="_blank" rel="noopener">LinkedIn profilu</a>.</p>
     </div>
   </section>
 
   <footer class="foot" style="background: #232B35; color: #AEB8C4">
-    <div style="max-width: 1120px; margin: 0 auto; padding: 36px clamp(20px, 5cqi, 32px); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px 28px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px">
+    <div style="max-width: 1120px; margin: 0 auto; padding: 36px clamp(20px, 5cqi, 32px); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px 28px; font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; font-size: 13px">
       <span>© 2026 Predrag Babarogić · Novi Sad, Srbija</span>
       <nav style="display: flex; flex-wrap: wrap; gap: 8px 24px">
         <a href="#blog">Blog</a>

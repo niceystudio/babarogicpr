@@ -9,7 +9,7 @@
 <body>
 <x-dc>
 <helmet>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;subset=latin-ext&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;family=Inter:wght@400;500;600&amp;subset=latin-ext&amp;display=swap" rel="stylesheet">
 <style>
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
@@ -50,7 +50,7 @@ body{margin:0}
   </header>
 
   <section style="max-width: 1120px; margin: 0 auto; padding: clamp(8px, 2cqi, 24px) clamp(20px, 5cqi, 32px) clamp(20px, 3cqi, 32px); display: flex; flex-direction: column; gap: 12px">
-    <p style="margin: 0; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: #8A4F17">Putopis · 7–16. novembar 2026</p>
+    <p style="margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: #8A4F17; font-weight: 600">Putopis · 7–16. novembar 2026</p>
     <h1 style="margin: 0; font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: clamp(32px, 4.6cqi, 56px); line-height: 1.08; letter-spacing: -0.025em">Egipat: deset dana hodočašća od Kaira do Sinaja</h1>
   </section>
 
@@ -62,7 +62,7 @@ body{margin:0}
         </div>
       </sc-for>
     </div>
-    <figcaption style="max-width: 1120px; margin: 0 auto; padding: 8px clamp(14px, 5cqi, 26px) 0; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; color: #52525B">Kadrovi sa puta · Sveti Antonije, Stari Kairo, Sinajske planine, Giza i pustinja</figcaption>
+    <figcaption style="max-width: 1120px; margin: 0 auto; padding: 8px clamp(14px, 5cqi, 26px) 0; font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; font-size: 12px; color: #52525B">Kadrovi sa puta · Sveti Antonije, Stari Kairo, Sinajske planine, Giza i pustinja</figcaption>
   </figure>
 
   <section style="max-width: 1120px; margin: 0 auto; padding: clamp(18px, 2.5cqi, 28px) clamp(20px, 5cqi, 32px) 32px; display: flex; flex-direction: column; gap: 18px">
@@ -71,7 +71,7 @@ body{margin:0}
       <a class="eg-cta" href="Dan-01.dc.html">Započni čitanje<span class="eg-cta-arrow" aria-hidden="true">→</span></a>
       <a class="eg-cta-alt" href="#ruta">Pogledaj sve dane<span aria-hidden="true">↓</span></a>
     </div>
-    <p style="margin: 0; display: flex; flex-wrap: wrap; gap: 6px 20px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; color: #52525B"><span>10 dana</span><span>Predrag Babarogić</span></p>
+    <p style="margin: 0; display: flex; flex-wrap: wrap; gap: 6px 20px; font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; font-size: 13px; color: #52525B"><span>10 dana</span><span>Predrag Babarogić</span></p>
   </section>
 
   <section id="ruta" style="max-width: 1120px; margin: 0 auto; padding: 48px clamp(20px, 5cqi, 32px) clamp(56px, 8cqi, 104px); display: flex; flex-direction: column; gap: 28px">
@@ -87,10 +87,10 @@ body{margin:0}
             <img src="{{ d.img }}" alt="{{ d.alt }}" loading="lazy" style="{{ d.imgStyle }}">
           </sc-if>
           <sc-if value="{{ d.noImg }}">
-            <span style="display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 10; background: #EFEBE3; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; color: #8A8478">Fotografije uskoro</span>
+            <span style="display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 10; background: #EFEBE3; font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; font-size: 12px; color: #8A8478">Fotografije uskoro</span>
           </sc-if>
           <span style="display: flex; flex-direction: column; gap: 6px; padding: 16px 20px 20px; flex: 1">
-            <span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; color: #8A4F17">DAN {{ d.num }}</span>
+            <span style="font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; font-size: 13px; color: #8A4F17">DAN {{ d.num }}</span>
             <span style="font-family: Newsreader, Georgia, serif; font-size: 22px; line-height: 1.25; color: #18181B">{{ d.short }}</span>
             <span style="font-size: 14px; line-height: 1.5; color: #52525B">{{ d.places }}</span>
           </span>
@@ -104,7 +104,7 @@ body{margin:0}
   </section>
 
   <footer style="background: #232B35; color: #F3F1EC">
-    <div style="max-width: 1120px; margin: 0 auto; padding: 48px clamp(20px, 5cqi, 32px); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; color: #AEB8C4">
+    <div style="max-width: 1120px; margin: 0 auto; padding: 48px clamp(20px, 5cqi, 32px); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; font-size: 13px; color: #AEB8C4">
       <span>© 2026 Predrag Babarogić</span>
       <a href="mailto:babarogicp@gmail.com" style="color: #B9CCF5">babarogicp@gmail.com</a>
     </div>

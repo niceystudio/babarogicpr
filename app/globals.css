@@ -27,8 +27,11 @@ html, body { margin: 0; background: var(--bg-faf9f6, #FAF9F6); color-scheme: lig
 .back-to-top{border:1px solid var(--bd-e4e4e7,transparent)}
 
 /* Galerija: zatamnjenje pozadine pri otvaranju */
-@keyframes lb-fade{from{background-color:rgba(20,22,26,0)}to{background-color:rgba(20,22,26,.94)}}
+@keyframes lb-fade{from{background-color:rgba(20,22,26,0)}to{background-color:rgba(20,22,26,.97)}}
 @keyframes lb-ui{from{opacity:0}to{opacity:1}}
 [role="dialog"][aria-label="Fotografija u većem formatu"]{animation:lb-fade .35s ease both;overscroll-behavior:contain;touch-action:pan-y pinch-zoom}
 [role="dialog"][aria-label="Fotografija u većem formatu"] > :not(img){animation:lb-ui .35s ease .12s both}
 @media (prefers-reduced-motion: reduce){[role="dialog"][aria-label="Fotografija u većem formatu"],[role="dialog"][aria-label="Fotografija u većem formatu"] > :not(img){animation:none}}
+
+/* Galerija je uvek tamna: u njoj važe originalne (svetle) boje dugmića i opisa, bez obzira na temu. */
+[role="dialog"][aria-label="Fotografija u većem formatu"]{--fg-18181b:#18181B;--bg-faf9f6:#FAF9F6;--fg-e4e4e7:#E4E4E7;--fg-d4d4d8:#D4D4D8}

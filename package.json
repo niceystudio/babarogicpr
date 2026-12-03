@@ -1,0 +1,23 @@
+{
+  "name": "babarogicpr",
+  "version": "1.0.0",
+  "scripts": {
+    "predev": "node scripts/convert-dc.mjs",
+    "dev": "next dev",
+    "prebuild": "node scripts/convert-dc.mjs",
+    "build": "next build",
+    "start": "npx serve out"
+  },
+  "dependencies": {
+    "next": "^16.5.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "htmlparser2": "^12.0.0"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  }
+}

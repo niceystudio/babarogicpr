@@ -795,7 +795,7 @@ body{margin:0}
             </ul>
           </sc-if>
           <sc-if value="{{ p.isQuote }}" hint-placeholder-val="{{ false }}">
-            <blockquote style="white-space: pre-line; margin: 12px 0; padding: 24px 0; border-top: 1px solid #E4E4E7; border-bottom: 1px solid #E4E4E7; font-family: Newsreader, Georgia, serif; font-style: italic; font-size: clamp(22px, 2.8cqi, 28px); line-height: 1.4; color: #232B35">{{ p.t }}</blockquote>
+            <blockquote style="white-space: pre-line; text-align: center; text-wrap: balance; margin: 12px 0; padding: 24px clamp(0px, 4cqi, 32px); border-top: 1px solid #E4E4E7; border-bottom: 1px solid #E4E4E7; font-family: Newsreader, Georgia, serif; font-style: italic; font-size: clamp(22px, 2.8cqi, 28px); line-height: 1.4; color: #232B35">{{ p.t }}</blockquote>
           </sc-if>
           <sc-if value="{{ p.isSched }}" hint-placeholder-val="{{ false }}">
             <ul style="margin: 0; padding: 0; list-style: none; border-top: 1px solid #E4E4E7">
@@ -809,7 +809,7 @@ body{margin:0}
           </sc-if>
         </sc-for>
         <sc-if value="{{ s.hasQ }}" hint-placeholder-val="{{ false }}">
-          <blockquote style="margin: 20px 0 8px; padding: 24px 0; border-top: 1px solid #E4E4E7; border-bottom: 1px solid #E4E4E7; font-family: Newsreader, Georgia, serif; font-style: italic; font-size: clamp(22px, 2.8cqi, 28px); line-height: 1.4; color: #232B35">{{ s.q }}</blockquote>
+          <blockquote style="text-align: center; text-wrap: balance; margin: 20px 0 8px; padding: 24px clamp(0px, 4cqi, 32px); border-top: 1px solid #E4E4E7; border-bottom: 1px solid #E4E4E7; font-family: Newsreader, Georgia, serif; font-style: italic; font-size: clamp(22px, 2.8cqi, 28px); line-height: 1.4; color: #232B35">{{ s.q }}</blockquote>
         </sc-if>
         <sc-if value="{{ s.hasP }}" hint-placeholder-val="{{ false }}">
           <figure style="margin: 20px 0 0; display: flex; flex-direction: column; gap: 10px">

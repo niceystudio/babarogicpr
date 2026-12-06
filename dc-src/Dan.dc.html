@@ -1010,6 +1010,26 @@ class Component extends DCLogic {
     const lbN = lb && lb.list ? lb.list.length : (lb ? 1 : 0);
     const lbI = lb && lb.list ? lb.i : 0;
     const cur = lb ? (lb.list ? lb.list[lb.i] : lb) : null;
+    // Dugme „nazad“ na telefonu zatvara otvorenu fotografiju umesto da napusti stranicu
+    if (typeof window !== 'undefined' && !this._lbPopReg) {
+      this._lbPopReg = true;
+      window.addEventListener('popstate', (ev) => {
+        if (!this._lbPushed) return;
+        this._lbPushed = false;
+        if (ev && ev.stopImmediatePropagation) ev.stopImmediatePropagation();
+        this.setState({ lb: null });
+      }, true);
+    }
+    const openLb = (v) => {
+      if (typeof window !== 'undefined' && !this._lbPushed) {
+        try { window.history.pushState({ ...(window.history.state || {}), dcLb: 1 }, ''); this._lbPushed = true; } catch (err) {}
+      }
+      this.setState({ lb: v });
+    };
+    const shutLb = () => {
+      if (this._lbPushed) { this._lbPushed = false; try { window.history.back(); } catch (err) {} }
+      this.setState({ lb: null });
+    };
     const go = (d) => { if (!lb || !lb.list || lbN < 2) return; this.setState({ ...(this.state || {}), lb: { list: lb.list, i: (lb.i + d + lbN) % lbN } }); };
     const d = DAYS[n - 1];
     const pad = (x) => String(x).padStart(2, '0');
@@ -1059,7 +1079,7 @@ class Component extends DCLogic {
                 imgStyle: 'display: block; width: 100%; aspect-ratio: ' + (mixed ? '1 / 1' : ph[3] === 'h' ? '3 / 2' : ph[3] === 'p' ? '2.16 / 1' : ph[3] === 'q' ? '5 / 4' : '3 / 4') + '; object-fit: cover; border-radius: 6px; background: #E4EAF1',
                 srcset: ph[4] ? ph[0] + ' 900w, ' + ph[4] + ' ' + ph[5] + 'w' : '',
                 sizes: codes.length > 1 ? '(max-width: 760px) 50vw, 340px' : (ph[3] === 'v' ? '(max-width: 480px) 100vw, 440px' : '(max-width: 760px) 100vw, 680px'),
-                open: () => this.setState({ lb: { list: gal, i: gi } })
+                open: () => openLb({ list: gal, i: gi })
               };
             });
             const allH = codes.every((c) => PHOTOS[c][3] !== 'v');
@@ -1114,16 +1134,16 @@ class Component extends DCLogic {
       lbMulti: lbN > 1, lbCount: lb ? (lbI + 1) + ' / ' + lbN : '',
       lbPrev: (e) => { if (e && e.stopPropagation) e.stopPropagation(); go(-1); },
       lbNext: (e) => { if (e && e.stopPropagation) e.stopPropagation(); go(1); },
-      lbKey: (e) => { if (!e) return; if (e.key === 'ArrowLeft') go(-1); else if (e.key === 'ArrowRight') go(1); else if (e.key === 'Escape') this.setState({ lb: null }); },
+      lbKey: (e) => { if (!e) return; if (e.key === 'ArrowLeft') go(-1); else if (e.key === 'ArrowRight') go(1); else if (e.key === 'Escape') shutLb(); },
       lbTouchStart: (e) => { this._tx = e && e.touches && e.touches[0] ? e.touches[0].clientX : null; },
       lbTouchEnd: (e) => { const t = e && e.changedTouches && e.changedTouches[0]; if (this._tx == null || !t) return; const dx = t.clientX - this._tx; this._tx = null; if (Math.abs(dx) > 40) { if (e.preventDefault) e.preventDefault(); go(dx < 0 ? 1 : -1); } },
       lbStop: (e) => { if (e && e.stopPropagation) e.stopPropagation(); },
-      closeLb: () => this.setState({ lb: null }),
-      openC1: () => this.setState({ lb: { list: HL, i: 0 } }),
+      closeLb: () => shutLb(),
+      openC1: () => openLb({ list: HL, i: 0 }),
       hc1: hc[0],
-      openC2: () => this.setState({ lb: { list: HL, i: 1 } }),
+      openC2: () => openLb({ list: HL, i: 1 }),
       hc2: hc[1],
-      openC3: () => this.setState({ lb: { list: HL, i: 2 } }),
+      openC3: () => openLb({ list: HL, i: 2 }),
       hc3: hc[2],
       isDay1: n === 1, h2Style: 'margin: 0; font-family: Newsreader, Georgia, serif; font-weight: 500; line-height: 1.25; font-size: ' + 'clamp(26px, 3.4cqi, 34px)',
       noCollage: n > 2 && !HR, hasCollage: !!HR, heroSub: HR ? HR.sub : '', heroDate: HR ? HR.date : '', isDay2: n === 2, isDay3: n === 3, isDay4: n === 4, isDay5: n === 5, isDay6: n === 6, isDay7: n === 7, isDay8: n === 8, isDay9: n === 9, noMap: false

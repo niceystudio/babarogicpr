@@ -856,7 +856,7 @@ body{margin:0}
   </footer>
 </article>
   <sc-if value="{{ lbOpen }}" hint-placeholder-val="{{ false }}">
-    <div role="dialog" aria-modal="true" aria-label="Fotografija u većem formatu" tabIndex="-1" autoFocus="{{ true }}" onKeyDown="{{ lbKey }}" onTouchStart="{{ lbTouchStart }}" onTouchEnd="{{ lbTouchEnd }}" onClick="{{ closeLb }}" style="position: fixed; inset: 0; z-index: 1000; background: rgba(20, 22, 26, 0.94); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 72px 16px 24px; box-sizing: border-box">
+    <div role="dialog" aria-modal="true" aria-label="Fotografija u većem formatu" tabIndex="-1" autoFocus="{{ true }}" onKeyDown="{{ lbKey }}" onTouchStart="{{ lbTouchStart }}" onTouchMove="{{ lbTouchMove }}" onTouchEnd="{{ lbTouchEnd }}" onClick="{{ closeLb }}" style="position: fixed; inset: 0; z-index: 1000; touch-action: none; overscroll-behavior: contain; background: rgba(20, 22, 26, 0.94); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 72px 16px 24px; box-sizing: border-box">
       <button type="button" onClick="{{ closeLb }}" aria-label="Zatvori fotografiju i vrati se na tekst" style="position: fixed; top: 14px; right: 14px; width: 52px; height: 52px; border-radius: 999px; border: 0; background: #FAF9F6; color: #18181B; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08)">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5 L19 19 M19 5 L5 19"></path></svg>
       </button>
@@ -869,7 +869,7 @@ body{margin:0}
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5 L16 12 L9 19"></path></svg>
         </button>
       </sc-if>
-      <img src="{{ lbSrc }}" alt="{{ lbAlt }}" onClick="{{ lbStop }}" style="display: block; max-width: 100%; max-height: calc(100% - 60px); object-fit: contain; border-radius: 4px">
+      <img data-lb-img="1" src="{{ lbSrc }}" alt="{{ lbAlt }}" onClick="{{ lbStop }}" style="display: block; max-width: 100%; max-height: calc(100% - 60px); object-fit: contain; border-radius: 4px; transform-origin: 50% 50%; will-change: transform">
       <sc-if value="{{ lbHasCap }}" hint-placeholder-val="{{ false }}">
         <p style="margin: 0; max-width: 640px; text-align: center; font-size: 15px; line-height: 1.5; color: #E4E4E7">{{ lbCap }}</p>
       </sc-if>
@@ -1024,13 +1024,18 @@ class Component extends DCLogic {
       if (typeof window !== 'undefined' && !this._lbPushed) {
         try { window.history.pushState({ ...(window.history.state || {}), dcLb: 1 }, ''); this._lbPushed = true; } catch (err) {}
       }
-      this.setState({ lb: v });
+      zReset(); this.setState({ lb: v });
     };
     const shutLb = () => {
       if (this._lbPushed) { this._lbPushed = false; try { window.history.back(); } catch (err) {} }
-      this.setState({ lb: null });
+      zReset(); this.setState({ lb: null });
     };
-    const go = (d) => { if (!lb || !lb.list || lbN < 2) return; this.setState({ ...(this.state || {}), lb: { list: lb.list, i: (lb.i + d + lbN) % lbN } }); };
+    // Zumiranje i pomeranje fotografije prstima (pinch, prevlačenje, dvostruki dodir)
+    const zImg = () => (typeof document !== 'undefined' ? document.querySelector('[data-lb-img]') : null);
+    const zApply = () => { const z = this._z || { s: 1, x: 0, y: 0 }; const el = zImg(); if (el) el.style.transform = z.s > 1 ? 'translate(' + z.x + 'px, ' + z.y + 'px) scale(' + z.s + ')' : ''; };
+    const zClamp = () => { const z = this._z; const el = zImg(); if (!z || !el) return; const mx = (el.offsetWidth * (z.s - 1)) / 2, my = (el.offsetHeight * (z.s - 1)) / 2; z.x = Math.max(-mx, Math.min(mx, z.x)); z.y = Math.max(-my, Math.min(my, z.y)); };
+    const zReset = () => { this._z = { s: 1, x: 0, y: 0 }; this._zt = null; zApply(); };
+    const go = (d) => { if (!lb || !lb.list || lbN < 2) return; zReset(); this.setState({ ...(this.state || {}), lb: { list: lb.list, i: (lb.i + d + lbN) % lbN } }); };
     const d = DAYS[n - 1];
     const pad = (x) => String(x).padStart(2, '0');
     const href = (x) => 'Dan-' + pad(x) + '.dc.html';
@@ -1135,8 +1140,46 @@ class Component extends DCLogic {
       lbPrev: (e) => { if (e && e.stopPropagation) e.stopPropagation(); go(-1); },
       lbNext: (e) => { if (e && e.stopPropagation) e.stopPropagation(); go(1); },
       lbKey: (e) => { if (!e) return; if (e.key === 'ArrowLeft') go(-1); else if (e.key === 'ArrowRight') go(1); else if (e.key === 'Escape') shutLb(); },
-      lbTouchStart: (e) => { this._tx = e && e.touches && e.touches[0] ? e.touches[0].clientX : null; },
-      lbTouchEnd: (e) => { const t = e && e.changedTouches && e.changedTouches[0]; if (this._tx == null || !t) return; const dx = t.clientX - this._tx; this._tx = null; if (Math.abs(dx) > 40) { if (e.preventDefault) e.preventDefault(); go(dx < 0 ? 1 : -1); } },
+      lbTouchStart: (e) => {
+        const ts = e && e.touches; if (!ts || !ts.length) return;
+        const z = this._z || (this._z = { s: 1, x: 0, y: 0 });
+        if (ts.length >= 2) {
+          const dx = ts[0].clientX - ts[1].clientX, dy = ts[0].clientY - ts[1].clientY;
+          this._zt = { pinch: true, d: Math.hypot(dx, dy) || 1, s: z.s, x: z.x, y: z.y, mx: (ts[0].clientX + ts[1].clientX) / 2, my: (ts[0].clientY + ts[1].clientY) / 2 };
+          this._tx = null;
+        } else {
+          this._zt = { pinch: false, sx: ts[0].clientX, sy: ts[0].clientY, x: z.x, y: z.y, moved: false };
+          this._tx = z.s > 1 ? null : ts[0].clientX;
+        }
+      },
+      lbTouchMove: (e) => {
+        const ts = e && e.touches; const t0 = this._zt; const z = this._z; if (!ts || !t0 || !z) return;
+        if (t0.pinch && ts.length >= 2) {
+          const dx = ts[0].clientX - ts[1].clientX, dy = ts[0].clientY - ts[1].clientY;
+          const ns = Math.max(1, Math.min(5, t0.s * (Math.hypot(dx, dy) / t0.d)));
+          const mx = (ts[0].clientX + ts[1].clientX) / 2, my = (ts[0].clientY + ts[1].clientY) / 2;
+          z.s = ns; z.x = t0.x + (mx - t0.mx); z.y = t0.y + (my - t0.my); zClamp(); zApply();
+        } else if (!t0.pinch && ts.length === 1 && z.s > 1) {
+          z.x = t0.x + (ts[0].clientX - t0.sx); z.y = t0.y + (ts[0].clientY - t0.sy); t0.moved = true; zClamp(); zApply();
+        } else if (!t0.pinch && ts.length === 1 && (Math.abs(ts[0].clientX - t0.sx) > 8 || Math.abs(ts[0].clientY - t0.sy) > 8)) { t0.moved = true; }
+      },
+      lbTouchEnd: (e) => {
+        const t = e && e.changedTouches && e.changedTouches[0]; const t0 = this._zt; const z = this._z || { s: 1 };
+        if (e && e.touches && e.touches.length) { if (t0 && t0.pinch && e.touches.length === 1) this._zt = { pinch: false, sx: e.touches[0].clientX, sy: e.touches[0].clientY, x: z.x, y: z.y, moved: true }; return; }
+        if (z.s <= 1.02 && z.s !== 1) zReset();
+        if (t0 && !t0.pinch && !t0.moved && t) {
+          const now = Date.now(); const last = this._ztap;
+          if (last && now - last.t < 300 && Math.abs(t.clientX - last.x) < 30 && Math.abs(t.clientY - last.y) < 30) {
+            this._ztap = null; if (e.preventDefault) e.preventDefault();
+            if (z.s > 1) zReset(); else { const el = zImg(); const r = el ? el.getBoundingClientRect() : null; this._z = { s: 2.5, x: r ? (r.left + r.width / 2 - t.clientX) * 1.5 : 0, y: r ? (r.top + r.height / 2 - t.clientY) * 1.5 : 0 }; zClamp(); zApply(); }
+            this._tx = null; this._zt = null; return;
+          }
+          this._ztap = { t: now, x: t.clientX, y: t.clientY };
+        }
+        this._zt = null;
+        if (this._tx == null || !t || z.s > 1) { this._tx = null; return; }
+        const dx = t.clientX - this._tx; this._tx = null; if (Math.abs(dx) > 40) { if (e.preventDefault) e.preventDefault(); go(dx < 0 ? 1 : -1); }
+      },
       lbStop: (e) => { if (e && e.stopPropagation) e.stopPropagation(); },
       closeLb: () => shutLb(),
       openC1: () => openLb({ list: HL, i: 0 }),

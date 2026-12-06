@@ -1105,7 +1105,7 @@ class Component extends DCLogic {
       heroCode: d.hero[0], heroWhat: d.hero[1], heroAria: 'Mesto za glavnu fotografiju dana ' + d.hero[0] + ': ' + d.hero[1],
       hasIntro: introParas.length > 0, introParas, introHead, introRest, hasIntroSec: introRest.length > 0, introSecId: 'd' + n + '-0',
       chips, secs, secCount: secs.length,
-      hasPrev: !!prev, prevHref: href(n - 1), prevNum: pad(n - 1), prevTitle: prev ? prev.t : '',
+      hasPrev: !!prev && !!next, prevHref: href(n - 1), prevNum: pad(n - 1), prevTitle: prev ? prev.t : '',
       hasNext: !!next, nextHref: href(n + 1), nextNum: pad(n + 1), nextTitle: next ? next.t : '',
       isLast: n === 10,
       lbOpen: !!lb, lbSrc: cur ? cur.src : '', lbAlt: cur ? cur.alt : '', lbCap: cur ? cur.cap : '', lbHasCap: !!(cur && cur.cap),

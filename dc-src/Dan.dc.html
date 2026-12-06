@@ -871,7 +871,7 @@ body{margin:0}
       </sc-if>
       <img data-lb-img="1" src="{{ lbSrc }}" alt="{{ lbAlt }}" onClick="{{ lbStop }}" style="display: block; max-width: 100%; max-height: calc(100% - 60px); object-fit: contain; border-radius: 4px; transform-origin: 50% 50%; will-change: transform">
       <sc-if value="{{ lbHasCap }}" hint-placeholder-val="{{ false }}">
-        <p style="margin: 0; max-width: 640px; text-align: center; font-size: 15px; line-height: 1.5; color: #E4E4E7">{{ lbCap }}</p>
+        <p data-lb-cap="1" style="position: relative; z-index: 1; margin: 0; max-width: 640px; text-align: center; font-size: 15px; line-height: 1.5; color: #E4E4E7; transition: opacity 0.15s">{{ lbCap }}</p>
       </sc-if>
     </div>
   </sc-if>
@@ -1011,8 +1011,13 @@ class Component extends DCLogic {
     const lbI = lb && lb.list ? lb.i : 0;
     const cur = lb ? (lb.list ? lb.list[lb.i] : lb) : null;
     // Dugme „nazad“ na telefonu zatvara otvorenu fotografiju umesto da napusti stranicu
+    this._lbIsOpen = !!lb;
     if (typeof window !== 'undefined' && !this._lbPopReg) {
       this._lbPopReg = true;
+      const block = (ev) => { if (this._lbIsOpen && ev.cancelable && (!ev.touches || ev.touches.length > 1)) ev.preventDefault(); };
+      document.addEventListener('touchmove', block, { passive: false });
+      document.addEventListener('gesturestart', block, { passive: false });
+      document.addEventListener('gesturechange', block, { passive: false });
       window.addEventListener('popstate', (ev) => {
         if (!this._lbPushed) return;
         this._lbPushed = false;
@@ -1032,7 +1037,7 @@ class Component extends DCLogic {
     };
     // Zumiranje i pomeranje fotografije prstima (pinch, prevlačenje, dvostruki dodir)
     const zImg = () => (typeof document !== 'undefined' ? document.querySelector('[data-lb-img]') : null);
-    const zApply = () => { const z = this._z || { s: 1, x: 0, y: 0 }; const el = zImg(); if (el) el.style.transform = z.s > 1 ? 'translate(' + z.x + 'px, ' + z.y + 'px) scale(' + z.s + ')' : ''; };
+    const zApply = () => { const z = this._z || { s: 1, x: 0, y: 0 }; const el = zImg(); if (el) el.style.transform = z.s > 1 ? 'translate(' + z.x + 'px, ' + z.y + 'px) scale(' + z.s + ')' : ''; const cp = typeof document !== 'undefined' ? document.querySelector('[data-lb-cap]') : null; if (cp) { cp.style.opacity = z.s > 1 ? '0' : ''; cp.style.pointerEvents = z.s > 1 ? 'none' : ''; } };
     const zClamp = () => { const z = this._z; const el = zImg(); if (!z || !el) return; const mx = (el.offsetWidth * (z.s - 1)) / 2, my = (el.offsetHeight * (z.s - 1)) / 2; z.x = Math.max(-mx, Math.min(mx, z.x)); z.y = Math.max(-my, Math.min(my, z.y)); };
     const zReset = () => { this._z = { s: 1, x: 0, y: 0 }; this._zt = null; zApply(); };
     const go = (d) => { if (!lb || !lb.list || lbN < 2) return; zReset(); this.setState({ ...(this.state || {}), lb: { list: lb.list, i: (lb.i + d + lbN) % lbN } }); };

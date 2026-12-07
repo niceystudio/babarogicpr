@@ -1,6 +1,7 @@
 import './globals.css';
 import { SITE_URL } from '../lib/routes';
 import ThemeToggle from '../components/ThemeToggle';
+import CookieConsent from '../components/CookieConsent';
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
@@ -20,7 +21,7 @@ export default function RootLayout({ children }) {
           href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Inter:wght@400;500;600&subset=latin-ext&display=swap"
         />
       </head>
-      <body>{children}<ThemeToggle /></body>
+      <body>{children}<ThemeToggle /><CookieConsent /></body>
     </html>
   );
 }

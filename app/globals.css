@@ -90,3 +90,12 @@ html, body { margin: 0; background: var(--bg-faf9f6, #FAF9F6); color-scheme: lig
 
 /* Stranica „O meni“ je privremeno sakrivena (ne briše se): linkovi i sekcija na početnoj se ne prikazuju. */
 .about-hidden{display:none !important}
+
+/* Baner za kolačiće (Google Analytics se učitava tek posle „Prihvatam“) */
+.cookie-banner{position:fixed;left:max(16px,env(safe-area-inset-left));bottom:max(20px,env(safe-area-inset-bottom));z-index:960;max-width:380px;margin-right:80px;padding:16px 18px;border-radius:10px;background:var(--bg-ffffff,#FFFFFF);color:var(--fg-18181b,#18181B);border:1px solid var(--bd-e0dcd2,#E0DCD2);box-shadow:0 8px 28px rgba(0,0,0,.12);font:400 14px/1.5 Inter,-apple-system,BlinkMacSystemFont,sans-serif}
+.cookie-banner p{margin:0 0 12px}
+.cookie-actions{display:flex;gap:8px;justify-content:flex-end}
+.cookie-actions button{font:500 14px/1 Inter,-apple-system,BlinkMacSystemFont,sans-serif;padding:10px 14px;border-radius:999px;cursor:pointer;border:1px solid var(--bd-d4d4d8,#D4D4D8)}
+.cookie-no{background:transparent;color:var(--fg-3f3f46,#3F3F46)}
+.cookie-yes{background:var(--bg-18181b,#18181B);color:#FAF9F6;border-color:transparent!important}
+.cookie-actions button:focus-visible{outline:2px solid #1D4ED8;outline-offset:2px}

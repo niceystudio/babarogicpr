@@ -8,6 +8,7 @@ export default function DayToc() {
   const [active, setActive] = useState(0);
   const [show, setShow] = useState(false);
   const [progress, setProgress] = useState(0);
+  const [fillPx, setFillPx] = useState(0);
   const [sheet, setSheet] = useState(false);
 
   useEffect(() => {
@@ -15,15 +16,36 @@ export default function DayToc() {
     if (!content) return;
     const secs = [...content.querySelectorAll('section[id]')].filter((s) => s.querySelector('h2'));
     setItems(secs.map((s) => ({ id: s.id, t: s.querySelector('h2').textContent.trim() })));
+    // Napredak: svaka celina dobija svoj deo trake, a traka je puna kada kraj poslednje celine stigne pri dnu ekrana.
     const onScroll = () => {
       const y = window.scrollY, vh = window.innerHeight;
       const top = content.getBoundingClientRect().top + y;
       const bottom = top + content.offsetHeight;
       setShow(y > top - 80 && y < bottom - vh * 0.5);
+      if (!secs.length) return;
+      const abs = (el) => el.getBoundingClientRect().top + y;
+      const last = secs[secs.length - 1];
+      const S0 = abs(secs[0]) - vh * 0.3;
+      const E = Math.max(S0 + 1, abs(last) + last.offsetHeight - vh * 0.85);
+      const n = secs.length;
+      // Početak svake celine na skali 0–1; celine pri samom kraju koje se ne mogu doskrolovati dobijaju mali deo trake
+      const st = secs.map((sec, i) => Math.min((abs(sec) - vh * 0.3 - S0) / (E - S0), 1 - (n - i) * 0.04));
+      for (let i = 1; i < n; i++) st[i] = Math.max(st[i], st[i - 1] + 0.001);
+      const p = Math.min(1, Math.max(0, (y - S0) / (E - S0)));
       let a = 0;
-      secs.forEach((s, i) => { if (s.getBoundingClientRect().top < vh * 0.3) a = i; });
+      st.forEach((v, i) => { if (p >= v) a = i; });
+      const end = a + 1 < n ? st[a + 1] : 1;
+      const frac = p >= 1 ? 1 : Math.min(1, Math.max(0, (p - st[a]) / (end - st[a])));
       setActive(a);
-      setProgress(Math.min(1, Math.max(0, (y + vh * 0.3 - top) / (bottom - top))));
+      setProgress(p);
+      // Bočna traka prati stavke spiska: puni se do aktivne celine i kroz nju
+      const track = document.querySelector('.toc-side .toc-track');
+      const lis = document.querySelectorAll('.toc-side .toc-list li');
+      if (track && lis[a]) {
+        const tr = track.getBoundingClientRect(), li = lis[a].getBoundingClientRect();
+        const h = p >= 1 ? tr.height : (y < S0 ? 0 : li.top - tr.top + frac * li.height);
+        setFillPx(Math.min(tr.height, Math.max(0, h)));
+      }
     };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -68,7 +90,7 @@ export default function DayToc() {
     <>
       <nav className="toc-side" data-show={show ? '1' : '0'} aria-label="Sadržaj dana" aria-hidden={!show}>
         <p className="toc-title">U ovom danu</p>
-        <div className="toc-track"><div className="toc-fill" style={{ height: progress * 100 + '%' }} /></div>
+        <div className="toc-track"><div className="toc-fill" style={{ height: fillPx + 'px' }} /></div>
         {list}
       </nav>
 

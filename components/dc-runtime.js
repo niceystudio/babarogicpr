@@ -58,6 +58,7 @@ export function fixHref(h) {
   const [, page, hash = ''] = m;
   if (page === 'Editorial' || page === 'Main') return '/' + hash;
   if (page === 'OMeni') return '/o-meni' + hash;
+  if (page === 'Blog') return '/blog' + hash;
   if (page === 'Egipat') return BLOG_BASE + hash;
   const d = page.match(/^Dan-(\d+)$/);
   if (d) return BLOG_BASE + '/' + DAY_SLUGS[Number(d[1]) - 1] + hash;

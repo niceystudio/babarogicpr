@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<title>Blog | Predrag Babarogić</title>
+<meta name="description" content="Tekstovi Predraga Babarogića o digitalnim proizvodima, ljudima i putovanjima. Za sada: putopis sa hodočašća u Egipat.">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&amp;family=Inter:wght@400;500;600&amp;subset=latin-ext&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FAF9F6}
+.nav{color:#52525B;text-decoration:none;transition:color 180ms ease-out}
+.nav:hover,.nav[aria-current="page"]{color:#18181B}
+.arr{display:inline-block;transition:transform 200ms ease-out}
+a:hover .arr{transform:translateX(4px)}
+.ph{transition:transform 300ms ease-out}
+.feat:hover .ph{transform:scale(1.02)}
+.feat-t{transition:color 180ms ease-out}
+.feat:hover .feat-t{color:#8A4F17}
+.feat:focus-visible{outline:2px solid #1D4ED8;outline-offset:6px;border-radius:14px}
+.foot a{color:#AEB8C4;text-decoration:none;transition:color 180ms ease-out}
+.foot a:hover{color:#F3F1EC}
+@media (prefers-reduced-motion: reduce){*{transition:none !important}}
+</style>
+</helmet>
+<div style="container-type: inline-size; font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; font-size: 17px; line-height: 1.65; color: #18181B; background: #FAF9F6; min-height: 100vh">
+
+  <header style="max-width: 1120px; margin: 0 auto; padding: 28px clamp(20px, 5cqi, 32px); display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; align-items: center">
+    <a href="Editorial.dc.html" style="font-family: Newsreader, Georgia, serif; font-size: 22px; color: #18181B; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center">Predrag Babarogić</a>
+    <nav style="display: flex; gap: 28px; font-size: 15px">
+      <a class="nav" href="Blog.dc.html" aria-current="page" style="min-height: 44px; display: inline-flex; align-items: center">Blog</a>
+      <a class="nav about-hidden" href="OMeni.dc.html" style="min-height: 44px; display: inline-flex; align-items: center">O meni</a>
+    </nav>
+  </header>
+
+  <section style="max-width: 1120px; margin: 0 auto; padding: clamp(16px, 3cqi, 40px) clamp(20px, 5cqi, 32px) clamp(32px, 5cqi, 56px); display: flex; flex-direction: column; gap: 14px">
+    <h1 style="margin: 0; font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: clamp(2.4rem, 5.2cqi, 3.6rem); line-height: 1.08; letter-spacing: -0.025em">Blog</h1>
+    <p style="margin: 0; max-width: 52ch; font-size: 17px; line-height: 1.6; color: #6B6B73">O proizvodima, ljudima i putovanjima. Pišem kad imam šta da kažem, pa tekstova nema mnogo, ali svaki je ispričan do kraja.</p>
+  </section>
+
+  <section style="background: #F1E7D3">
+    <div style="max-width: 1120px; margin: 0 auto; padding: clamp(48px, 7cqi, 88px) clamp(20px, 5cqi, 32px) clamp(64px, 9cqi, 104px); display: flex; flex-direction: column; gap: clamp(48px, 7cqi, 72px)">
+      <sc-for list="{{ posts }}" as="p" hint-placeholder-count="1">
+        <a class="feat" href="{{ p.href }}" style="display: flex; flex-wrap: wrap; gap: clamp(24px, 4cqi, 48px); align-items: center; text-decoration: none; color: inherit">
+          <div style="flex: 1 1 400px; min-width: 0; aspect-ratio: 4 / 3; border-radius: 14px; overflow: hidden; background: #E4DAC6">
+            <img class="ph" src="{{ p.img }}" alt="{{ p.alt }}" style="display: block; width: 100%; height: 100%; object-fit: cover">
+          </div>
+          <div style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+            <p style="margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #8A4F17; font-weight: 600">{{ p.kicker }}</p>
+            <h2 class="feat-t" style="margin: 0; font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: clamp(1.8rem, 3.4cqi, 2.6rem); line-height: 1.15; letter-spacing: -0.02em; color: #18181B">{{ p.title }}</h2>
+            <p style="margin: 0; max-width: 50ch; color: #3F3F46">{{ p.excerpt }}</p>
+            <span style="font-size: 16px; font-weight: 500; color: #1D4ED8">{{ p.cta }} <span class="arr">→</span></span>
+          </div>
+        </a>
+      </sc-for>
+    </div>
+  </section>
+
+  <footer class="foot" style="background: #232B35; color: #AEB8C4">
+    <div style="max-width: 1120px; margin: 0 auto; padding: 36px clamp(20px, 5cqi, 32px); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px 28px; font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; font-size: 13px">
+      <span>© 2026 Predrag Babarogić · Novi Sad, Srbija</span>
+      <nav style="display: flex; flex-wrap: wrap; gap: 8px 24px">
+        <a href="Editorial.dc.html">Početna</a>
+        <a class="about-hidden" href="OMeni.dc.html">O meni</a>
+        <a href="https://www.linkedin.com/in/babarogicp" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="mailto:babarogicp@gmail.com">babarogicp@gmail.com</a>
+      </nav>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1400}}'>
+class Component extends DCLogic {
+  renderVals() {
+    // Svi objavljeni tekstovi, najnoviji prvi. Novi tekst: dodaj red na vrh liste.
+    const posts = [
+      {
+        href: 'Egipat.dc.html',
+        img: '/_blob/a846a7fab825736ea24801668a6d1f2c',
+        alt: 'Palme i zvonici Manastira Svetog Antonija iznad oaze, sa planinama u pozadini',
+        kicker: 'Putopis · 7–16. novembar 2026 · Egipat, 10 dana',
+        title: 'Egipat: deset dana hodočašća od Kaira do Sinaja',
+        excerpt: 'Od ranohrišćanskih crkava starog Kaira i manastira Svetog Antonija u pustinji, preko Svete Ekaterine i noćnog uspona na Mojsijevu goru, do Aleksandrije i Svetog Mine.',
+        cta: 'Pročitaj putopis'
+      }
+    ];
+    return { posts };
+  }
+}
+</script>
+</body>
+</html>

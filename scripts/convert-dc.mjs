@@ -14,7 +14,7 @@ const OUT = path.join(ROOT, 'components', 'dc');
 const MEDIA = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts', 'media-names.json'), 'utf8'));
 
 // Komponente koje se prevode; Dan-NN omotači se ne prevode, već ih zamenjuje ruta [slug].
-const PAGES = { Editorial: 'Editorial', OMeni: 'OMeni', Egipat: 'Egipat', Dan: 'Dan' };
+const PAGES = { Editorial: 'Editorial', OMeni: 'OMeni', Blog: 'Blog', Egipat: 'Egipat', Dan: 'Dan' };
 
 const ATTR_RENAME = {
   class: 'className', srcset: 'srcSet', charset: 'charSet', for: 'htmlFor',
@@ -222,7 +222,7 @@ for (const [name, comp] of Object.entries(PAGES)) convert(name + '.dc.html', com
 // Okvir stranice dana (zaglavlje + dan + futer), napravljen od Dan-01 omotača sa brojem dana kao parametrom.
 convert('Dan-01.dc.html', 'DanStrana', (s) => s
   .replace('day="{{ 1 }}"', 'day="{{ day }}"')
-  // Link „Egipat: deset dana hodočašća“ u zaglavlju je suvišan (traka sa danima ima „Svi dani“).
-  .replace(/\s*<a href="Egipat\.dc\.html" style="[^"]*">Egipat: deset dana hodočašća<\/a>/, '')
+  // Link „Egipat: deset dana hodočašća“ u zaglavlju je suvišan (traka sa danima ima „Svi dani“); umesto njega ide „Blog“.
+  .replace(/(<a href=")Egipat\.dc\.html(" style="[^"]*">)Egipat: deset dana hodočašća(<\/a>)/, '$1Blog.dc.html$2Blog$3')
   .replace(/renderVals\(\) \{ return \{\}; \}/, 'renderVals() { return { day: this.props.day }; }'));
 console.log('dc: prevedeno', Object.keys(PAGES).length + 1, 'komponenti');

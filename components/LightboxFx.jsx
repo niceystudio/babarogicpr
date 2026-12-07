@@ -53,7 +53,28 @@ export default function LightboxFx() {
       if (img.complete && img.naturalWidth) run(); else img.addEventListener('load', run, { once: true });
     };
 
-    const check = () => {
+    // Nova fotografija posle listanja uklizava sa strane iz koje dolazi
+    const slideIn = (img) => {
+      const dlg = img.closest(DIALOG);
+      const d = dlg ? Number(dlg.getAttribute('data-lb-dir')) || 0 : 0;
+      const run = () => {
+        img.getAnimations().forEach((a) => a.cancel());
+        const cap = dlg && dlg.querySelector('[data-lb-cap]');
+        if (cap) { cap.getAnimations().forEach((a) => a.cancel()); if (!reduce) cap.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, delay: 60, easing: 'ease-out', fill: 'backwards' }); }
+        if (reduce || !d) return;
+        img.animate(
+          [{ opacity: 0, transform: `translateX(${d * 64}px)` }, { opacity: 1, transform: 'none' }],
+          { duration: 300, easing: 'cubic-bezier(.2,.75,.15,1)' }
+        );
+      };
+      if (img.complete && img.naturalWidth) run();
+      else { img.addEventListener('load', run, { once: true }); img.addEventListener('error', run, { once: true }); }
+    };
+
+    const check = (records) => {
+      for (const r of records || []) {
+        if (r.type === 'attributes' && r.target.matches && r.target.matches('[data-lb-img]') && open) slideIn(r.target);
+      }
       const dlg = document.querySelector(DIALOG);
       if (dlg && !open) { open = true; lock(); zoom(dlg); }
       else if (!dlg && open) { open = false; unlock(); }
@@ -70,7 +91,7 @@ export default function LightboxFx() {
     document.addEventListener('keydown', onKey);
     document.addEventListener('click', onClick, true);
     const mo = new MutationObserver(check);
-    mo.observe(document.body, { childList: true, subtree: true });
+    mo.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['src'] });
     return () => { document.removeEventListener('keydown', onKey); document.removeEventListener('click', onClick, true); mo.disconnect(); unlock(); };
   }, []);
   return null;

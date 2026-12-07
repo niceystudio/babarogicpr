@@ -674,7 +674,7 @@ body{margin:0}
             <p style="{{ p.style }}">{{ p.t }}</p>
           </sc-if>
           <sc-if value="{{ p.isFoto }}" hint-placeholder-val="{{ false }}">
-            <figure style="{{ p.figStyle }}">
+            <figure class="media-card" style="{{ p.figStyle }}">
               <div style="{{ p.grid }}">
                 <sc-for list="{{ p.fotos }}" as="f" hint-placeholder-count="1">
                   <button type="button" onClick="{{ f.open }}" aria-label="Otvori fotografiju u većem formatu: {{ f.alt }}" style="display: block; width: 100%; padding: 0; margin: 0; border: 0; background: none; cursor: zoom-in; border-radius: 6px">
@@ -735,7 +735,7 @@ body{margin:0}
             <p style="margin: 0; white-space: pre-line">{{ p.pre }}<a href="{{ p.href }}" target="_blank" rel="noopener" style="color: #1D4ED8; text-decoration: underline; text-decoration-color: #C9D3E8; text-underline-offset: 4px">{{ p.lt }}</a>{{ p.post }}</p>
           </sc-if>
           <sc-if value="{{ p.isLoop }}" hint-placeholder-val="{{ false }}">
-            <figure style="margin: 12px auto 8px; width: 100%; display: flex; flex-direction: column; gap: 10px; max-width: 440px">
+            <figure class="media-card" style="margin: 12px auto 8px; width: 100%; display: flex; flex-direction: column; gap: 10px; max-width: 440px">
               <video src="{{ p.vSrc }}" poster="{{ p.vPoster }}" autoPlay="{{ true }}" muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" preload="metadata" onLoadedData="{{ p.vStart }}" onClick="{{ p.vToggle }}" aria-label="{{ p.vLabel }}" style="{{ p.vLoopStyle }}"></video>
               <sc-if value="{{ p.hasCap }}" hint-placeholder-val="{{ false }}">
                 <figcaption style="font-size: 14px; line-height: 1.5; color: #52525B">{{ p.cap }}</figcaption>
@@ -743,7 +743,7 @@ body{margin:0}
             </figure>
           </sc-if>
           <sc-if value="{{ p.isVideo }}" hint-placeholder-val="{{ false }}">
-            <figure style="{{ p.vFig }}">
+            <figure class="media-card" style="{{ p.vFig }}">
               <p style="margin: 0; display: flex; align-items: center; gap: 8px; font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; font-size: 12px; color: #8A4F17">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 L6 9 H2 V15 H6 L11 19 Z"></path><path d="M15.5 8.5 a5 5 0 0 1 0 7"></path><path d="M19 5 a10 10 0 0 1 0 14"></path></svg>
                 <span>Video · {{ p.vDur }} · sa zvukom</span>
@@ -755,7 +755,7 @@ body{margin:0}
             </figure>
           </sc-if>
           <sc-if value="{{ p.isFoto }}" hint-placeholder-val="{{ false }}">
-            <figure style="{{ p.figStyle }}">
+            <figure class="media-card" style="{{ p.figStyle }}">
               <div style="{{ p.grid }}">
                 <sc-for list="{{ p.fotos }}" as="f" hint-placeholder-count="1">
                   <button type="button" onClick="{{ f.open }}" aria-label="Otvori fotografiju u većem formatu: {{ f.alt }}" style="display: block; width: 100%; padding: 0; margin: 0; border: 0; background: none; cursor: zoom-in; border-radius: 6px">
@@ -769,7 +769,7 @@ body{margin:0}
             </figure>
           </sc-if>
           <sc-if value="{{ p.isYt }}" hint-placeholder-val="{{ false }}">
-            <figure style="{{ p.ytFig }}">
+            <figure class="media-card" style="{{ p.ytFig }}">
               <p style="margin: 0; display: flex; align-items: center; gap: 8px; font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; font-size: 12px; color: #8A4F17">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 L6 9 H2 V15 H6 L11 19 Z"></path><path d="M15.5 8.5 a5 5 0 0 1 0 7"></path><path d="M19 5 a10 10 0 0 1 0 14"></path></svg>
                 <span>Video · YouTube · sa zvukom</span>
@@ -856,7 +856,7 @@ body{margin:0}
   </footer>
 </article>
   <sc-if value="{{ lbOpen }}" hint-placeholder-val="{{ false }}">
-    <div role="dialog" aria-modal="true" aria-label="Fotografija u većem formatu" tabIndex="-1" autoFocus="{{ true }}" onKeyDown="{{ lbKey }}" onTouchStart="{{ lbTouchStart }}" onTouchMove="{{ lbTouchMove }}" onTouchEnd="{{ lbTouchEnd }}" onClick="{{ closeLb }}" style="position: fixed; inset: 0; z-index: 1000; touch-action: none; overscroll-behavior: contain; background: rgba(20, 22, 26, 0.94); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 72px 16px 24px; box-sizing: border-box">
+    <div role="dialog" aria-modal="true" aria-label="Fotografija u većem formatu" data-lb-dir="{{ lbDir }}" tabIndex="-1" autoFocus="{{ true }}" onKeyDown="{{ lbKey }}" onTouchStart="{{ lbTouchStart }}" onTouchMove="{{ lbTouchMove }}" onTouchEnd="{{ lbTouchEnd }}" onClick="{{ closeLb }}" style="position: fixed; inset: 0; z-index: 1000; touch-action: none; overscroll-behavior: contain; background: rgba(20, 22, 26, 0.94); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 72px 16px 24px; box-sizing: border-box">
       <button type="button" onClick="{{ closeLb }}" aria-label="Zatvori fotografiju i vrati se na tekst" style="position: fixed; top: 14px; right: 14px; width: 52px; height: 52px; border-radius: 999px; border: 0; background: #FAF9F6; color: #18181B; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08)">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5 L19 19 M19 5 L5 19"></path></svg>
       </button>
@@ -1022,7 +1022,7 @@ class Component extends DCLogic {
         if (!this._lbPushed) return;
         this._lbPushed = false;
         if (ev && ev.stopImmediatePropagation) ev.stopImmediatePropagation();
-        this.setState({ lb: null });
+        if (this._shut) this._shut(); else this.setState({ lb: null });
       }, true);
     }
     const openLb = (v) => {
@@ -1031,16 +1031,44 @@ class Component extends DCLogic {
       }
       zReset(); this.setState({ lb: v });
     };
+    const reduceM = () => typeof window !== 'undefined' && !!window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // Zatvaranje: fotografija se blago smanji i izbledi, pa tek onda galerija nestaje
     const shutLb = () => {
-      if (this._lbPushed) { this._lbPushed = false; try { window.history.back(); } catch (err) {} }
-      zReset(); this.setState({ lb: null });
+      if (this._lbClosing) return;
+      const done = () => {
+        this._lbClosing = false;
+        if (this._lbPushed) { this._lbPushed = false; try { window.history.back(); } catch (err) {} }
+        zReset(); this.setState({ lb: null });
+      };
+      const dlg = typeof document !== 'undefined' ? document.querySelector('[role="dialog"][aria-label="Fotografija u većem formatu"]') : null;
+      if (!dlg || !dlg.animate || reduceM()) { done(); return; }
+      this._lbClosing = true;
+      const el = zImg();
+      if (el) el.animate([{ opacity: 1, transform: el.style.transform || 'none' }, { opacity: 0, transform: 'scale(0.9)' }], { duration: 220, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' });
+      const a = dlg.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 240, easing: 'ease', fill: 'forwards' });
+      a.onfinish = done; a.oncancel = done;
     };
+    this._shut = shutLb;
     // Zumiranje i pomeranje fotografije prstima (pinch, prevlačenje, dvostruki dodir)
     const zImg = () => (typeof document !== 'undefined' ? document.querySelector('[data-lb-img]') : null);
     const zApply = () => { const z = this._z || { s: 1, x: 0, y: 0 }; const el = zImg(); if (el) el.style.transform = z.s > 1 ? 'translate(' + z.x + 'px, ' + z.y + 'px) scale(' + z.s + ')' : ''; const zz = z.s > 1; if (zz !== !!(this.state && this.state.lbZ)) this.setState({ lbZ: zz }); };
     const zClamp = () => { const z = this._z; const el = zImg(); if (!z || !el) return; const mx = (el.offsetWidth * (z.s - 1)) / 2, my = (el.offsetHeight * (z.s - 1)) / 2; z.x = Math.max(-mx, Math.min(mx, z.x)); z.y = Math.max(-my, Math.min(my, z.y)); };
     const zReset = () => { this._z = { s: 1, x: 0, y: 0 }; this._zt = null; zApply(); };
-    const go = (d) => { if (!lb || !lb.list || lbN < 2) return; zReset(); this.setState({ ...(this.state || {}), lb: { list: lb.list, i: (lb.i + d + lbN) % lbN } }); };
+    // Listanje: trenutna fotografija klizne u stranu i izbledi; novu uvodi LightboxFx (data-lb-dir)
+    const go = (d) => {
+      if (!lb || !lb.list || lbN < 2 || this._lbBusy || this._lbClosing) return;
+      const next = { list: lb.list, i: (lb.i + d + lbN) % lbN, dir: d };
+      const el = zImg();
+      zReset();
+      if (!el || !el.animate || reduceM()) { this.setState({ lb: next }); return; }
+      this._lbBusy = true;
+      const opt = { duration: 150, easing: 'cubic-bezier(.4,0,1,1)', fill: 'forwards' };
+      const cap = document.querySelector('[data-lb-cap]');
+      if (cap) cap.animate([{ opacity: 1 }, { opacity: 0 }], opt);
+      const a = el.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateX(' + (-d * 64) + 'px)' }], opt);
+      const fin = () => { this._lbBusy = false; this.setState({ lb: next }); };
+      a.onfinish = fin; a.oncancel = fin;
+    };
     const d = DAYS[n - 1];
     const pad = (x) => String(x).padStart(2, '0');
     const href = (x) => 'Dan-' + pad(x) + '.dc.html';
@@ -1142,6 +1170,7 @@ class Component extends DCLogic {
       isLast: n === 10, notLast: n !== 10,
       lbCapStyle: 'position: relative; z-index: 1; margin: 0; max-width: 640px; text-align: center; font-size: 15px; line-height: 1.5; color: #E4E4E7; transition: opacity 0.15s' + ((this.state && this.state.lbZ) ? '; opacity: 0; pointer-events: none' : ''),
       lbOpen: !!lb, lbSrc: cur ? cur.src : '', lbAlt: cur ? cur.alt : '', lbCap: cur ? cur.cap : '', lbHasCap: !!(cur && cur.cap),
+      lbDir: lb && lb.dir ? String(lb.dir) : '0',
       lbMulti: lbN > 1, lbCount: lb ? (lbI + 1) + ' / ' + lbN : '',
       lbPrev: (e) => { if (e && e.stopPropagation) e.stopPropagation(); go(-1); },
       lbNext: (e) => { if (e && e.stopPropagation) e.stopPropagation(); go(1); },

@@ -668,7 +668,7 @@ body{margin:0}
 
   <div data-toc-content="1" style="max-width: 720px; margin: 0 auto; padding: 8px clamp(20px, 5cqi, 32px) 0; display: flex; flex-direction: column">
     <sc-if value="{{ hasIntro }}" hint-placeholder-val="{{ false }}">
-      <div style="display: flex; flex-direction: column; gap: 16px; padding-top: 24px">
+      <div class="dan-intro" style="display: flex; flex-direction: column; gap: 16px; padding-top: 24px">
         <sc-for list="{{ introParas }}" as="p" hint-placeholder-count="2">
           <sc-if value="{{ p.isText }}" hint-placeholder-val="{{ true }}">
             <p style="{{ p.style }}">{{ p.t }}</p>

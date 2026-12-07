@@ -97,3 +97,9 @@ html, body { margin: 0; background: var(--bg-faf9f6, #FAF9F6); color-scheme: lig
 .ft-ic:hover{color:#F3F1EC !important;background:rgba(255,255,255,.08)}
 .ft-link:focus-visible,.ft-ic:focus-visible{outline:2px solid #B9CCF5;outline-offset:2px;border-radius:6px}
 @media (prefers-reduced-motion: reduce){.ft-link,.ft-ic{transition:none}}
+
+/* Drop cap: prvo slovo uvodnog pasusa dana */
+.dan-intro > p:first-child::first-letter{float:left;font-family:Newsreader,Georgia,serif;font-size:4.5em;font-weight:500;line-height:.78;margin:.1em .12em 0 -.03em;color:var(--fg-8a4f17,#8A4F17)}
+@supports ((initial-letter:3) or (-webkit-initial-letter:3)){
+  .dan-intro > p:first-child::first-letter{float:none;font-size:inherit;line-height:inherit;margin:0 .14em 0 0;-webkit-initial-letter:3;initial-letter:3}
+}

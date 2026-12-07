@@ -824,17 +824,22 @@ body{margin:0}
 
     <sc-if value="{{ isLast }}" hint-placeholder-val="{{ false }}">
       <p style="margin: 20px 0 0; text-align: right; font-family: Newsreader, Georgia, serif; font-style: italic; font-size: 22px; color: #18181B">Predrag Babarogić</p>
-      <section id="zahvalnica" aria-labelledby="zahvalnica-naslov" style="margin: 48px 0 0; padding: clamp(20px, 4cqi, 36px); border: 1px solid #DCD6C9; border-radius: 12px; background: #FFFFFF; display: flex; flex-direction: column; gap: 4px">
-        <h2 id="zahvalnica-naslov" style="margin: 0 0 8px; font-family: Newsreader, Georgia, serif; font-weight: 500; line-height: 1.25; font-size: clamp(26px, 3.4cqi, 34px); color: #18181B">Zahvalnica</h2>
-        <ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column">
+      <div aria-hidden="true" style="margin: 56px auto 0; display: flex; align-items: center; justify-content: center; gap: 14px; color: #B4541A">
+        <span style="display: block; width: 48px; height: 1px; background: #DCD6C9"></span>
+        <span style="font-family: Newsreader, Georgia, serif; font-size: 18px; line-height: 1">✠</span>
+        <span style="display: block; width: 48px; height: 1px; background: #DCD6C9"></span>
+      </div>
+      <section id="zahvalnica" aria-labelledby="zahvalnica-naslov" style="margin: 40px 0 0; display: flex; flex-direction: column; gap: 4px">
+        <h2 id="zahvalnica-naslov" style="margin: 0 0 12px; font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; font-size: 13px; line-height: 1.4; letter-spacing: 0.06em; text-transform: uppercase; color: #8A4F17; font-weight: 600">Zahvalnica</h2>
+        <ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 22px">
           <sc-for list="{{ thanks }}" as="z" hint-placeholder-count="6">
-            <li style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 16px 24px; padding: 20px 0; border-top: 1px solid #EEEAE2">
-              <button type="button" onClick="{{ z.open }}" aria-label="Otvori fotografiju u većem formatu: {{ z.alt }}" style="flex: 0 0 132px; display: block; padding: 0; margin: 0; border: 0; background: none; cursor: zoom-in; border-radius: 6px">
-                <img src="{{ z.src }}" srcSet="{{ z.srcset }}" sizes="132px" alt="{{ z.alt }}" loading="lazy" style="{{ z.imgStyle }}">
+            <li style="display: flex; align-items: flex-start; gap: 16px">
+              <button type="button" onClick="{{ z.open }}" aria-label="Otvori fotografiju u većem formatu: {{ z.alt }}" style="flex: 0 0 64px; display: block; padding: 0; margin: 2px 0 0; border: 0; background: none; cursor: zoom-in; border-radius: 50%">
+                <img src="{{ z.src }}" srcSet="{{ z.srcset }}" sizes="64px" alt="{{ z.alt }}" loading="lazy" style="{{ z.imgStyle }}">
               </button>
-              <div style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 6px">
-                <h3 style="margin: 0; font-family: Newsreader, Georgia, serif; font-weight: 500; font-size: 23px; line-height: 1.3; color: #18181B">{{ z.name }}</h3>
-                <p lang="{{ z.lang }}" style="margin: 0">{{ z.t }}</p>
+              <div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+                <h3 style="margin: 0; font-family: Newsreader, Georgia, serif; font-weight: 500; font-size: 20px; line-height: 1.3; color: #18181B">{{ z.name }}</h3>
+                <p lang="{{ z.lang }}" style="margin: 0; font-size: 0.94em; color: #3F3F46">{{ z.t }}</p>
               </div>
             </li>
           </sc-for>
@@ -1173,11 +1178,11 @@ class Component extends DCLogic {
     const introAll = ((TEXT[n] && TEXT[n].intro) || []);
     const introRest = introHead ? introAll.slice(1).map((t) => mapPara(t)) : [];
     const introParas = (introHead ? introAll.slice(0, 1) : introAll).map((t, i) => ({ ...mapPara(t), style: i === 0 ? 'margin: 0; white-space: pre-line; font-family: Newsreader, Georgia, serif; font-size: 22px; line-height: 1.5' : 'margin: 0; white-space: pre-line' }));
-    const THANKS = [["/_blob/82e7442b319c3f26cc5f05bac62cf891", "/_blob/5b0d2fbf5e0dc5a8024c6cd9a40cefe7", 1200, "Draganu Zeliću", "Hvala našem Draganu, bez čije organizacije, posvećenosti i strpljenja ovo hodočašće ne bi bilo moguće. Ipak, najviše mu hvala na brojnim pričama, žitijima i ličnim iskustvima koja je nesebično delio usput, pretvarajući svaki kamen, pustinjsku stazu i manastir u živu priču i dajući čitavom putovanju posebnu čar.", "Dragan Zelić ispred visokih zidina koptskog manastira, sa telefonom u rukama", "50% 62%", "sr"], ["/_blob/9ec3d213c8999861f56819370f533572", "/_blob/23e038cd2959820e2e3bc64e070aa564", 1536, "Željku Markoviću", "Najdražem bratu, jednom jedinom i neponovljivom. Rekao mi je da sam inteligentan, čim razumem njegov humor.", "Željko Marković i Predrag zagrljeni u crkvi sa pozlaćenim ikonostasom", "50% 40%", "sr"], ["/_blob/2521d39b5cc72dcec76501100557184f", "/_blob/bcf965cabc36a175de2efe777099934e", 1536, "Porodici", "Mojim najbližima, sa kojima sam delio i umor i radost. Hvala vam što smo ovaj put prošli zajedno.", "Zajednički selfi ekipe ispred Sfinge i piramida u Gizi", "50% 50%", "sr"], ["/_blob/b922b974e81200f31da14278a78dec5c", "/_blob/dbc9852b6c1b1c829f45cd9ef5034f60", 1536, "Vladiki Marku", "Zahvalni smo što smo baš njega dobili kao duhovnika putovanja. Boljeg nismo mogli da poželimo.", "Vladika Marko sa krstom među hodočasnicima na vrhu Mojsijeve gore", "45% 45%", "sr"], ["/_blob/94a32b67f36f8ef760b9134e8625a210", "/_blob/ac8de8a5b9ad7d873b30624aceefd246", 1200, "Sestrama Serafimi i Jeremili", "Hvala vam na vašim molitvama i brizi.", "Sestre Serafima i Jeremila u crnim mantijama ispred kamene kelije", "62% 55%", "sr"], ["/_blob/7446a23ef778cc7c163626f350684dc7", "/_blob/1486b4351638f6445737c220f0e107d2", 1536, "Mohebu", "My brother, I’m not sure you’re gonna read this. Stay the same, and I hope to see you again.", "Vodič Moheb sa telefonom u dvorištu manastira, u hladu drveća", "50% 55%", "en"]];
+    const THANKS = [["/_blob/f6c25d41f44e8a4494dcc6bc4ab7a394", "/_blob/5b0d2fbf5e0dc5a8024c6cd9a40cefe7", 1200, "Draganu Zeliću", "Hvala našem Draganu, bez čije organizacije, posvećenosti i strpljenja ovo hodočašće ne bi bilo moguće. Ipak, najviše mu hvala na brojnim pričama, žitijima i ličnim iskustvima koja je nesebično delio usput, pretvarajući svaki kamen, pustinjsku stazu i manastir u živu priču i dajući čitavom putovanju posebnu čar.", "Dragan Zelić ispred visokih zidina koptskog manastira, sa telefonom u rukama", "50% 62%", "sr"], ["/_blob/402b614337cca8c9c745048ca944b942", "/_blob/23e038cd2959820e2e3bc64e070aa564", 1536, "Željku Markoviću", "Najdražem bratu, jednom jedinom i neponovljivom. Rekao mi je da sam inteligentan, čim razumem njegov humor.", "Željko Marković i Predrag zagrljeni u crkvi sa pozlaćenim ikonostasom", "50% 40%", "sr"], ["/_blob/57ad47b12715e22849fcde264e3651a4", "/_blob/bcf965cabc36a175de2efe777099934e", 1536, "Porodici", "Mojim najbližima, sa kojima sam delio i umor i radost. Hvala vam što smo ovaj put prošli zajedno.", "Zajednički selfi ekipe ispred Sfinge i piramida u Gizi", "50% 50%", "sr"], ["/_blob/74c87e4409729b56b4ab98438f043ebe", "/_blob/dbc9852b6c1b1c829f45cd9ef5034f60", 1536, "Vladiki Marku", "Zahvalni smo što smo baš njega dobili kao duhovnika putovanja. Boljeg nismo mogli da poželimo.", "Vladika Marko sa krstom među hodočasnicima na vrhu Mojsijeve gore", "45% 45%", "sr"], ["/_blob/fb9182c14d42fbf306b106bd56c4f372", "/_blob/ac8de8a5b9ad7d873b30624aceefd246", 1200, "Sestrama Serafimi i Jeremili", "Hvala vam na vašim molitvama i brizi.", "Sestre Serafima i Jeremila u crnim mantijama ispred kamene kelije", "62% 55%", "sr"], ["/_blob/61459a61021b7e93d26925394ea410c6", "/_blob/1486b4351638f6445737c220f0e107d2", 1536, "Mohebu", "My brother, I’m not sure you’re gonna read this. Stay the same, and I hope to see you again.", "Vodič Moheb sa telefonom u dvorištu manastira, u hladu drveća", "50% 55%", "en"]];
     const TGRP = ["/_blob/c06085c6c2b8ec9795f0fb08384ab503", "/_blob/57fbfa708333f3920fc4c99cbb253fc4", "Cela grupa hodočasnika sa zastavom Srbije ispred zidina Manastira Svete Ekaterine na Sinaju"];
     const TL = THANKS.map((x) => ({ src: x[1], alt: x[5], cap: x[3] })).concat([{ src: TGRP[1], alt: TGRP[2], cap: 'Zajednička fotografija ispred Manastira Svete Ekaterine.' }]);
-    const thanks = THANKS.map((x, i) => ({ src: x[0], srcset: x[0] + ' 480w, ' + x[1] + ' ' + x[2] + 'w', alt: x[5], name: x[3], t: x[4], lang: x[7],
-      imgStyle: 'display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: ' + x[6] + '; border-radius: 6px; background: #E4EAF1',
+    const thanks = THANKS.map((x, i) => ({ src: x[0], srcset: x[0] + ' 192w', alt: x[5], name: x[3], t: x[4], lang: x[7],
+      imgStyle: 'display: block; width: 64px; height: 64px; object-fit: cover; border-radius: 50%; background: #E4EAF1',
       open: () => openLb({ list: TL, i }) }));
     const prev = DAYS[n - 2], next = DAYS[n];
     return {

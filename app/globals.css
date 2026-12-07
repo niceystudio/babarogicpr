@@ -107,3 +107,8 @@ html, body { margin: 0; background: var(--bg-faf9f6, #FAF9F6); color-scheme: lig
 /* Fotografije i snimci u tekstu: blago svetlija kartica i centriran opis, da se opis odmah razlikuje od teksta */
 .media-card{box-sizing:border-box;padding:10px;border-radius:10px;background:var(--bg-ffffff,#FFFFFF);border:1px solid var(--bd-e0dcd2,#E0DCD2)}
 .media-card figcaption{text-align:center;text-wrap:balance;padding:0 10px 4px}
+
+/* Desktop: bez jedne usamljene reči u poslednjem redu pasusa (na tabletu i telefonu tekst se prelama prirodno) */
+@media (min-width: 1024px){
+  .dc-root p,.dc-root li{text-wrap:pretty}
+}

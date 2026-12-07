@@ -90,3 +90,10 @@ html, body { margin: 0; background: var(--bg-faf9f6, #FAF9F6); color-scheme: lig
 
 /* Stranica „O meni“ je privremeno sakrivena (ne briše se): linkovi i sekcija na početnoj se ne prikazuju. */
 .about-hidden{display:none !important}
+
+/* Futer: linkovi i ikonice (email, Facebook, LinkedIn) */
+.ft-link,.ft-ic{transition:color 180ms ease-out,background 180ms ease-out}
+.ft-link:hover{color:#F3F1EC !important}
+.ft-ic:hover{color:#F3F1EC !important;background:rgba(255,255,255,.08)}
+.ft-link:focus-visible,.ft-ic:focus-visible{outline:2px solid #B9CCF5;outline-offset:2px;border-radius:6px}
+@media (prefers-reduced-motion: reduce){.ft-link,.ft-ic{transition:none}}

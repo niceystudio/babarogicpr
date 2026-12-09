@@ -1,6 +1,6 @@
 # babarogicpr
 
-Lični sajt Predraga Babarogića: početna, O meni i putopis „Hodočašće u Egipat“.
+Lični sajt Predraga Babarogića: početna, O meni i putopisi „Hodočašće u Egipat“ i „Srbi na Islandu“.
 
 - Next.js, statički izvoz (`output: 'export'`), objavljuje se na Vercelu.
 - Stranice su dizajnirane na Claude platnu. Izvorni `.dc.html` fajlovi su u `dc-src/`;
@@ -8,6 +8,8 @@ Lični sajt Predraga Babarogića: početna, O meni i putopis „Hodočašće u E
 - Fotografije i snimci su u `public/media/` (WebP i mp4). `scripts/media-names.json` povezuje
   adrese sa platna (`/_blob/<id>`) sa fajlovima.
 - Adrese stranica, naslovi i opisi za pretragu: `lib/routes.js`.
+- Putopis Island: `dc-src/Island.dc.html` (naslovna) i `dc-src/IslandDan.dc.html` (šablon dana sa sadržajem),
+  fotografije i mape u `public/media/island/`. Dan se objavljuje kad mu se u `ISLAND_DAYS` (`lib/routes.js`) stavi `ready: true`.
 
 ## Rad
 

@@ -3,7 +3,7 @@
 // unutar React-a: this.props, this.state i this.setState rade kao na platnu.
 
 import { useRef, useState } from 'react';
-import { DAY_SLUGS, BLOG_BASE } from '../lib/routes';
+import { DAY_SLUGS, BLOG_BASE, ISLAND_BASE, ISLAND_SLUGS } from '../lib/routes';
 
 export class DCLogic {
   constructor() {
@@ -60,6 +60,9 @@ export function fixHref(h) {
   if (page === 'OMeni') return '/o-meni' + hash;
   if (page === 'Blog') return '/blog' + hash;
   if (page === 'Egipat') return BLOG_BASE + hash;
+  if (page === 'Island') return ISLAND_BASE + hash;
+  const di = page.match(/^IDan-(\d+)$/);
+  if (di) return ISLAND_BASE + '/' + ISLAND_SLUGS[Number(di[1]) - 1] + hash;
   const d = page.match(/^Dan-(\d+)$/);
   if (d) return BLOG_BASE + '/' + DAY_SLUGS[Number(d[1]) - 1] + hash;
   return h;

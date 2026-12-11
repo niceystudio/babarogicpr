@@ -37,7 +37,7 @@ export default async function Page({ params }) {
         mainEntityOfPage: SITE_URL + ISLAND_BASE + '/' + d.slug,
         isPartOf: { '@type': 'Blog', name: 'Srbi na Islandu', url: SITE_URL + ISLAND_BASE },
       }} />
-      <IslandStrana day={d.n} />
+      <div className="isl-theme"><IslandStrana day={d.n} /></div>
       <ScrollActiveDay />
       <BackToTop />
       <PlyrVideos />

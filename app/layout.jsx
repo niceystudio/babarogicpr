@@ -6,7 +6,7 @@ export const metadata = {
   metadataBase: new URL(SITE_URL),
 };
 
-export const viewport = { width: 'device-width', initialScale: 1, themeColor: [{ media: '(prefers-color-scheme: light)', color: '#FAF9F6' }, { media: '(prefers-color-scheme: dark)', color: '#15120E' }] };
+export const viewport = { width: 'device-width', initialScale: 1, themeColor: [{ media: '(prefers-color-scheme: light)', color: '#FAF9F6' }, { media: '(prefers-color-scheme: dark)', color: '#17171A' }] };
 
 export default function RootLayout({ children }) {
   return (

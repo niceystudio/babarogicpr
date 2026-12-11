@@ -6,5 +6,5 @@ import { meta, dayImage } from '../../../lib/seo';
 export const metadata = meta({ ...PAGES.egypt, path: BLOG_BASE, image: dayImage(6), type: 'article' });
 
 export default function Page() {
-  return (<><Egipat /><BackToTop /></>);
+  return (<><div className="egy-theme"><Egipat /></div><BackToTop /></>);
 }

@@ -36,7 +36,7 @@ export default async function Page({ params }) {
         mainEntityOfPage: SITE_URL + BLOG_BASE + '/' + d.slug,
         isPartOf: { '@type': 'Blog', name: 'Hodočašće u Egipat', url: SITE_URL + BLOG_BASE },
       }} />
-      <DanStrana day={d.n} />
+      <div className="egy-theme"><DanStrana day={d.n} /></div>
       <ScrollActiveDay />
       <BackToTop />
       <PlyrVideos />

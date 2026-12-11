@@ -127,7 +127,7 @@ class Component extends DCLogic {
     // Lista ispod istaknutog teksta. Kada objaviš novi tekst, dodaj red sa live: true i href.
     // Redovi sa live: false su samo mesta za buduće tekstove i prikazuju se prigušeno.
     const POSTS = [
-      { title: 'Sledeći putopis je u pripremi', cat: 'Putopis', date: 'Uskoro', live: false }
+      { title: 'Srbi na Islandu: 3.400 kilometara vatre, leda i čistog ludila', cat: 'Putopis', date: '2016', live: true, href: 'Island.dc.html' }
     ];
     const posts = POSTS.map((p) => ({ ...p, href: p.href || '#blog', soon: !p.live }));
     return { posts };

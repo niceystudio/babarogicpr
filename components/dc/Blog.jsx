@@ -10,6 +10,15 @@ class Component extends DCLogic {
     // Svi objavljeni tekstovi, najnoviji prvi. Novi tekst: dodaj red na vrh liste.
     const posts = [
       {
+        href: 'Island.dc.html',
+        img: '/media/island/dan-05/i05-10-lg.webp',
+        alt: 'Detalj vodopada Dynjandi: voda preko stepenastih stena',
+        kicker: 'Putopis · septembar 2016 · Island, 10 dana',
+        title: 'Srbi na Islandu: 3.400 kilometara vatre, leda i čistog ludila',
+        excerpt: 'Deset dana vožnje oko Islanda: Zlatni krug, Zapadni fjordovi, vulkanski sever, glečerske lagune i polarna svetlost.',
+        cta: 'Pročitaj putopis'
+      },
+      {
         href: 'Egipat.dc.html',
         img: '/media/egipat/dan-04/hero-3-lg.webp',
         alt: 'Palme i zvonici Manastira Svetog Antonija iznad oaze, sa planinama u pozadini',

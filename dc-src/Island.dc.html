@@ -87,6 +87,14 @@ body{margin:0}
   </section>
 
   
+  <section aria-labelledby="mapa-naslov" style="max-width: 1120px; margin: 0 auto; padding: 40px clamp(20px, 5cqi, 32px) 0">
+    <figure style="margin: 0; max-width: 760px; display: flex; flex-direction: column; gap: 10px">
+      <h2 id="mapa-naslov" style="margin: 0 0 4px; font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #8A4F17; font-weight: 600">Ruta oko ostrva</h2>
+      <a href="/media/island/mape/mapa-00.svg" target="_blank" rel="noopener" aria-label="Otvori mapu cele rute u punoj veličini" style="display: block; border-radius: 12px; overflow: hidden; border: 1px solid #E4E4E7"><img src="/media/island/mape/mapa-00.svg" width="640" height="450" alt="Mapa cele rute oko Islanda sa prenoćištima po danima: Rejkjavik, Grundarfjörður, Ísafjörður, Búðardalur, Akureyri, Reyðarfjörður, Höfn, Vík i Selfoss" loading="lazy" style="display: block; width: 100%; height: auto"></a>
+      <figcaption style="font-size: 14px; line-height: 1.5; color: #52525B">Brojevi označavaju prenoćišta po danima. Obala: OpenStreetMap saradnici; glečeri: Natural Earth.</figcaption>
+    </figure>
+  </section>
+
   <section id="ruta" style="max-width: 1120px; margin: 0 auto; padding: 48px clamp(20px, 5cqi, 32px) clamp(56px, 8cqi, 104px); display: flex; flex-direction: column; gap: 28px">
     <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 24px">
       <h2 style="margin: 0; font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: clamp(28px, 3.4cqi, 36px); letter-spacing: -0.02em">Put po danima</h2>
@@ -159,13 +167,13 @@ body{margin:0}
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3300}}'>
 class Component extends DCLogic {
   renderVals() {
-    const D = [["Rejkjavik", "Hallgrímskirkja, Harpa, Perlan, hot-dog i „Hold the door“"], ["Zlatni krug", "Kerið, Gullfoss, Strokkur, Þingvellir"], ["Snæfellsnes", "Kirkjufell, svetionik, Arnarstapi, noć ka fjordovima"], ["Zapadni fjordovi", "Sandafell, Dynjandi, Rauðisandur, Búðardalur"], ["Sever Islanda", "Hvítserkur, Goðafoss, Aldeyjarfoss"], ["Mývatn i Dettifoss", "Hverfjall, Grjótagjá, Dettifoss"], ["Istočni fjordovi", "Hengifoss, Stokksnes, Vestrahorn"], ["Ledeni bregovi", "Jökulsárlón, Svartifoss, Fjaðrárgljúfur"], ["Grand Finale", "Južna obala, Gljúfrabúi i Aurora"]];
+    const D = [["Rejkjavik", "Hallgrímskirkja, Harpa, Perlan, hot-dog i „Hold the door“"], ["Zlatni krug", "Kerið, Gullfoss, Strokkur, Þingvellir"], ["Snæfellsnes", "Kirkjufell, svetionik, Arnarstapi, noć ka fjordovima"], ["Zapadni fjordovi", "Sandafell, Dynjandi, Rauðisandur, Búðardalur"], ["Sever Islanda", "Hvítserkur, Goðafoss, Aldeyjarfoss"], ["Mývatn i Dettifoss", "Hverfjall, Grjótagjá, Krafla, Dettifoss"], ["Istočni fjordovi", "Hengifoss, Stokksnes, Vestrahorn"], ["Ledeni bregovi", "Jökulsárlón, Svartifoss, Fjaðrárgljúfur"], ["Grand Finale", "Reynisfjara, Dyrhólaey, Skógafoss, Gljúfrabúi i Aurora"]];
     const LABELS = ["01–02", "03", "04", "05", "06", "07", "08", "09", "10"];
-    const READY = [true, true, true, true, false, false, false, false, false];
+    const READY = [true, true, true, true, true, true, true, true, true];
     // Naslovni mozaik: [stranica, src, alt, pozicija]
     const MOS = [[4, "/media/island/dan-05/i05-10.webp", "Detalj vodopada Dynjandi: voda preko stepenastih stena", "40% 50%"], [3, "/media/island/dan-04/i04-03.webp", "Vodopad Kirkjufellsfoss u dve kaskade", "50% 50%"], [2, "/media/island/dan-03/i03-05.webp", "Vodopad Gullfoss u dve kaskade, sa gustom izmaglicom", "50% 50%"], [2, "/media/island/dan-03/i03-03.webp", "Krater Kerið sa tirkiznim jezerom na dnu", "50% 60%"], [1, "/media/island/dan-01/i01-06.webp", "Crkva Hallgrímskirkja sa visokim tornjem nalik bazaltnim stubovima", "50% 30%"]];
     // Slike na karticama dana
-    const TH = {"1": ["/media/island/dan-01/i01-09.webp", "Čelična skulptura Sun Voyager na obali, u pozadini zaliv i planina Esja", "50% 50%"], "2": ["/media/island/dan-03/i03-05.webp", "Vodopad Gullfoss u dve kaskade, sa gustom izmaglicom", "50% 50%"], "3": ["/media/island/dan-04/i04-02.webp", "Kupasta planina Kirkjufell, ispred nje vodopad Kirkjufellsfoss", "50% 50%"], "4": ["/media/island/dan-05/i05-09.webp", "Dynjandi izbliza, široki beli slap niz stepenaste stene", "50% 60%"]};
+    const TH = {"1": ["/media/island/dan-01/i01-09.webp", "Čelična skulptura Sun Voyager na obali, u pozadini zaliv i planina Esja", "50% 50%"], "2": ["/media/island/dan-03/i03-05.webp", "Vodopad Gullfoss u dve kaskade, sa gustom izmaglicom", "50% 50%"], "3": ["/media/island/dan-04/i04-02.webp", "Kupasta planina Kirkjufell, ispred nje vodopad Kirkjufellsfoss", "50% 50%"], "4": ["/media/island/dan-05/i05-09.webp", "Dynjandi izbliza, široki beli slap niz stepenaste stene", "50% 60%"], "5": ["/media/island/dan-06/i06-20.webp", "Aldeyjarfoss pada između tamnih bazaltnih stubova", "50% 50%"], "6": ["/media/island/dan-07/i07-12.webp", "Dettifoss: siva glečerska voda obrušava se preko ivice", "50% 50%"], "7": ["/media/island/dan-08/i08-23.webp", "Vestrahorn se ogleda u plitkoj vodi, saputnik hoda po obali", "50% 50%"], "8": ["/media/island/dan-09/i09-02.webp", "Plave i bele sante u laguni Jökulsárlón", "50% 50%"], "9": ["/media/island/dan-10/i10-26.webp", "Saputnik raširenih ruku ispod vodopada Gljúfrabúi", "50% 50%"]};
     const pad = (n) => String(n).padStart(2, '0');
     const mos = MOS.map((m) => ({ src: m[1], alt: m[2], imgStyle: 'object-position: ' + m[3] }));
     const base = 'display: flex; flex-direction: column; overflow: hidden; border-radius: 12px; text-decoration: none; border: 1px solid #E4E4E7; background: #FFFFFF; transition: border-color .2s ease';

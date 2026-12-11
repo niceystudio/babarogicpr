@@ -15,7 +15,7 @@ class Component extends DCLogic {
         alt: 'Detalj vodopada Dynjandi: voda preko stepenastih stena',
         kicker: 'Putopis · septembar 2016 · Island, 10 dana',
         title: 'Srbi na Islandu: 3.400 kilometara vatre, leda i čistog ludila',
-        excerpt: 'Deset dana vožnje oko Islanda: Zlatni krug, Zapadni fjordovi, vulkanski sever, glečerske lagune i polarna svetlost. Prvih pet dana je na blogu, ostali stižu uskoro.',
+        excerpt: 'Deset dana vožnje oko Islanda: Zlatni krug, Zapadni fjordovi, vulkanski sever, glečerske lagune i polarna svetlost.',
         cta: 'Pročitaj putopis'
       },
       {

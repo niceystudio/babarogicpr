@@ -1,0 +1,135 @@
+<!DOCTYPE html><html lang="sr-Latn"><head><meta charset="utf-8"><title>Anatomija mišića</title>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1011);--ink:light-dark(#2a1416,#f6e9e6);--mut:light-dark(#6d5254,#c9adab);--line:light-dark(#e3d3d1,#4a3032);--soft:light-dark(#f8efed,#2a1a1b);--head:#6e1f24;
+--a:light-dark(#b34700,#ff9a52);--n:light-dark(#0b6b5b,#4fd0b8);--s:light-dark(#86269b,#dd92ee);--t:light-dark(#2850a8,#93b2ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Alegreya Sans","Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h2{font-size:32px;line-height:1.1;font-weight:800}h3{font-size:20px;line-height:1.2}
+button,select,textarea{font:inherit;color:inherit}button{min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:8px;background:var(--bg);cursor:pointer;font-weight:700}
+button.p{background:var(--head);color:#fff;border-color:var(--head)}button:disabled{opacity:.45}:focus-visible{outline:3px solid #ff8a3c;outline-offset:2px}
+textarea{width:100%;font-size:17px;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);resize:vertical}
+select{min-height:44px;font-size:16px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);max-width:100%}
+img{max-width:100%;display:block;background:#fff}[hidden]{display:none!important}.mut{color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--head);color:#fff;padding:18px max(4vw,16px) 0}header h1{font-size:32px;line-height:1.1;font-weight:800}
+.hd{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}.sw{display:flex;border:1px solid #ffffff80;border-radius:10px;padding:3px}.sw button{border:0;background:none;color:#fff;border-radius:7px}.sw button[aria-pressed=true]{background:#fff;color:#6e1f24}
+nav{display:flex;gap:4px;overflow-x:auto;margin-top:12px}nav a{flex:none;color:#fff;text-decoration:none;font-weight:700;padding:11px 16px;border-radius:8px 8px 0 0}nav a.on{background:var(--bg);color:var(--ink)}
+main{max-width:1200px;margin:auto;padding:24px max(4vw,16px) 64px}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:16px;margin-top:18px}
+.tile{padding:0;text-align:left;overflow:hidden;display:flex;flex-direction:column}.tile img{width:100%;height:150px;object-fit:contain;padding:8px}.tile.m img{height:230px}.tile span{padding:10px 14px 12px;display:block;width:100%;border-top:1px solid var(--line);line-height:1.25}.tile small{display:block;font-weight:400;color:var(--mut);font-size:15px}
+</style>
+<header><div class="hd"><h1>Anatomija mišića</h1><div class="sw" id="sw" role="group" aria-label="Deo tela"><button data-p="kra">Kranijalni deo</button><button data-p="kau">Kaudalni deo</button></div></div><nav id="nav"><a href="#vezbe">Vežbe</a><a href="#misici">Mišići</a><a href="#kartice">Kartice</a><a href="#simulacija">Simulacija</a></nav></header>
+<style>
+.ex{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px;margin-top:16px;align-items:start}.ex>img{width:100%;border:1px solid var(--line);border-radius:10px}
+.mv{border-collapse:collapse;width:100%;margin:12px 0}.mv td,.mv th{text-align:left;padding:7px 10px 7px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.roles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:22px}.role{background:var(--soft);border-radius:10px;padding:16px}.role h3{margin-bottom:8px}
+.a h3{color:var(--a)}.n h3{color:var(--n)}.s h3{color:var(--s)}.t h3{color:var(--t)}
+.role ul{list-style:none;margin:0;padding:0}.role li{padding:5px 0;line-height:1.3}.role li button{min-height:32px;padding:0;border:0;background:none;text-decoration:underline;text-underline-offset:3px;text-align:left}.role li span{color:var(--mut);display:block}
+.note{margin-top:14px;padding:14px 16px;background:var(--soft);border-radius:10px}.chk{margin-top:14px;padding:14px 16px;border:2px solid #e8701a;border-radius:10px}.chk h3{color:var(--a);margin-bottom:4px}.chk p+p{margin-top:8px}.pdf{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:8px;background:var(--head);color:#fff;font-weight:700;text-decoration:none}
+.pi{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px;margin-top:14px}
+.mc{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;border:1px solid var(--line);border-radius:10px;padding:10px;text-align:left;font-weight:400;align-items:start;line-height:1.3}.mc img{height:150px;width:120px;object-fit:contain;border-radius:6px}.mc b{display:block}
+dl{margin:0}dt{font-weight:700;margin-top:8px}dd{margin:0}
+dialog{border:0;border-radius:12px;padding:20px;width:min(860px,94vw);max-height:92vh;background:var(--bg);color:var(--ink)}dialog::backdrop{background:#0009}dialog img{width:100%;border-radius:8px;margin:12px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.chips button{font-weight:500}.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg)}.chips .ok{background:#0b6b5b!important;color:#fff!important}.chips .bad{background:#a3202b!important;color:#fff!important}.chips .miss{border:2px dashed #e8701a}
+.card{max-width:760px;margin:18px auto 0;border:1px solid var(--line);border-radius:12px;padding:20px;text-align:center}.card .bl{height:min(46vh,420px);margin:auto;border-radius:8px}.card dl{text-align:left;margin-top:12px}.card .row{justify-content:center;margin-top:16px}
+.bar{height:8px;background:var(--line);border-radius:4px;margin-top:12px}.bar i{display:block;height:100%;background:#e8701a;border-radius:4px}
+.q{border-top:2px solid var(--line);padding:22px 0}.q>img{height:220px;object-fit:contain;margin:12px 0;border-radius:8px}.q label{display:block;font-weight:700;margin-top:12px}.res{margin-top:6px;padding:10px 12px;background:var(--soft);border-radius:8px}.res div{margin:2px 0}
+.g{color:light-dark(#0b6b5b,#4fd0b8)}.b{color:light-dark(#a3202b,#ff9ba0)}
+@media(max-width:480px){header h1{font-size:26px}nav a{padding:11px 11px}}@media(max-width:760px){.ex,.roles{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main id="main"></main><dialog id="dlg" aria-label="Mišić"></dialog>
+<script src="/anatomija-k7m4x9q2/data.js"></script><script src="/anatomija-k7m4x9q2/data-kranijalni.js"></script>
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],main=$('#main'),dlg=$('#dlg');
+const KEY='anatomija-kaudalni-v1';let S={known:[],done:[],sim:null,grp:'',only:false,part:'kra'};
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+S.done=S.done.map(String);if(!PARTS[S.part])S.part='kra';const P=()=>PARTS[S.part];
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const base=id=>id==='rf'?'quad':id;
+const parts=p=>p.map(([w,t])=>`<div>${w?`<b style="display:inline">${w}:</b> `:''}${t}</div>`).join('');
+const dlOf=(m,f=1,p=1)=>`<dl>${p?`<dt>Polazište</dt><dd>${parts(m.o)}</dd><dt>Završni pripoj</dt><dd>${parts(m.i)}</dd>`:''}${f?`<dt>Funkcija</dt><dd>${m.f}</dd>`:''}</dl>`;
+const mvT=e=>`<table class="mv"><tr><th>Zglob</th><th>Pokret</th><th>Glavni pokretač</th></tr>${e.mv.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</table>`;
+const legs=e=>e.a.map(x=>x[0]);
+const chk=e=>e.pr?`<aside class="chk"><h3>Proveri sa profesorom</h3>${e.pr.map(t=>`<p>${t}</p>`).join('')}</aside>`:'';
+const pdfB=()=>`<div class="row" style="margin-top:14px"><a class="pdf" href="/anatomija-k7m4x9q2/pdf/${P().pdf}" download="${P().pdf}">Skini i odštampaj PDF</a><span class="mut pdfm" role="status">${P().n}, A4, broj strana: ${P().pp}</span></div>`;
+const li=g=>{const l=label(g);return `<li>${l.m.map(([id,n],j)=>{const c=j<l.m.length-1?',':'';return M[base(id)]?`<button data-m="${base(id)}">${n}${c}</button>`:`<b>${n}${c}</b>`}).join(' ')}<span>${l.same?`<b>${l.same}</b>: `:''}${g.d}</span></li>`};
+const rolesH=e=>`<div class="roles">${Object.keys(R).map(k=>`<section class="role ${k}"><h3>${R[k]}</h3><ul>${merge(e.r[k]).map(li).join('')}</ul></section>`).join('')}</div>`;
+const card=id=>`<button class="mc" data-m="${id}"><img loading="lazy" src="/anatomija-k7m4x9q2/img/${id}-b.jpg" alt="${M[id].n}"><span><b>${M[id].n}</b><b class="mut" style="font-weight:400">${M[id].sr}</b>${dlOf(M[id],0).replace(/<(\/?)(dl|dt|dd|div)/g,(_,s,t)=>`<${s}span${t==='dt'?' style="display:block;font-weight:700;margin-top:6px"':s?'':' style="display:block"'}`)}</span></button>`;
+function openM(id){const m=M[id],g=P().ag.includes(id)&&!!m.o,u=ALL.filter(e=>Object.values(e.r).flat().some(x=>base(x[0])===id));
+ dlg.innerHTML=`<div class="row" style="justify-content:space-between"><h2>${m.n}</h2><button id="cls">Zatvori</button></div><p class="mut">${m.sr}, slajd ${m.s}${m.own?'. Crtež, polazište i pripoj su dopuna van prezentacije.':''}</p><img src="/anatomija-k7m4x9q2/img/${id}${g?'':'-b'}.jpg" ${g?'':'style="max-height:420px;object-fit:contain"'} alt="${m.n}">${dlOf(m,1,g)}${u.length?`<dl><dt>U vežbama</dt><dd>${u.map(e=>`${e.t} (${Object.keys(R).filter(k=>e.r[k].some(x=>base(x[0])===id)).map(k=>({a:'agonist',n:'antagonist',s:'sinergist',t:'stabilizator'})[k]).join(', ')})`).join('; ')}</dd></dl>`:''}`;
+ if(!dlg.open)dlg.showModal();$('#cls').onclick=()=>dlg.close()}
+// Na claude.ai obično preuzimanje ne radi, pa ide preko njegove funkcije; na običnom sajtu radi sam link
+document.addEventListener('click',async ev=>{const a=ev.target.closest('a.pdf');if(!a||!window.claude?.use)return;ev.preventDefault();const m=a.nextElementSibling,t=m.textContent;m.textContent='Pripremam PDF…';
+ try{const d=await claude.use('downloads');if(!d){m.textContent='Preuzimanje ovde nije dostupno. Otvori stranicu prijavljen na Claude ili traži PDF od onoga ko ti je poslao link.';return}
+  const r=await fetch(a.getAttribute('href'));if(!r.ok)throw 0;await d.save({filename:a.download,data:await r.blob()});m.textContent=t}catch(e){m.textContent='PDF nije sačuvan. Klikni ponovo.'}});
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-m]');if(b)openM(b.dataset.m);if(ev.target===dlg)dlg.close()});
+
+function vezbe(){main.innerHTML=`<h2>${P().n}: 12 vežbi za kolokvijum</h2><p class="mut">Izaberi vežbu, nauči uloge mišića, pa se proveri. Savladano: ${P().e.filter(e=>S.done.includes(e.id)).length} od 12.</p>${pdfB()}<div class="grid">${P().e.map(e=>`<button class="tile" data-e="${e.id}"><img src="/anatomija-k7m4x9q2/img/${e.img}.jpg" alt=""><span>${e.k}. ${e.t}${S.done.includes(e.id)?' ✓':''}<small>${e.a.map(x=>nm(x[0]).replace(/^M\. /,'')).join(', ')}</small></span></button>`).join('')}</div>`;
+ $$('[data-e]').forEach(b=>b.onclick=()=>location.hash='vezba-'+b.dataset.e)}
+function vezba(id){const e=byId[id],k=e.k,L=P().e;main.innerHTML=`<div class="row"><button data-go="vezbe">Sve vežbe</button><button data-go="vezba-${L[(k+10)%12].id}">Prethodna</button><button data-go="vezba-${L[k%12].id}">Sledeća</button><button class="p" id="qz">Proveri se</button></div>
+<div class="ex"><img src="/anatomija-k7m4x9q2/img/${e.img}.jpg" alt="${e.t}"><div><h2>${k}. ${e.t}</h2><p class="mut">${e.en}, slajdovi ${e.s}</p><div id="intro">${mvT(e)}<p>${e.an}</p><p class="note"><b>Pazi:</b> ${e.w}</p>${chk(e)}</div></div></div><div id="body">${rolesH(e)}<h2 style="margin-top:36px">Polazišta i pripoji agonista</h2><div class="pi">${legs(e).map(card).join('')}</div></div>`;
+ $$('[data-go]').forEach(b=>b.onclick=()=>location.hash=b.dataset.go);$('#qz').onclick=()=>quiz(e)}
+function quiz(e){$('#intro').hidden=true;$('#qz').hidden=true;const ks=Object.keys(R);let i=0,err=0;const pool=[...new Set([...Object.values(e.r).flat().map(x=>x[0]),...shuffle(P().m).slice(0,7)])];
+ const step=()=>{const k=ks[i],key=[...new Set(e.r[k].map(x=>x[0]))],sel=new Set();
+  $('#body').innerHTML=`<div class="${k}" style="margin-top:24px"><h3>${i+1} od 4: označi sve mišiće koji su ${({a:'agonisti',n:'antagonisti',s:'sinergisti',t:'stabilizatori'})[k]}</h3><p class="mut">Tačnih je ${key.length}. Isti mišić može imati više uloga.</p><div class="chips">${shuffle(pool).map(id=>`<button aria-pressed="false" data-c="${id}">${nm(id)}</button>`).join('')}</div><div class="row"><button class="p" id="chk">Proveri</button><span id="msg" role="status"></span></div></div>`;
+  $$('[data-c]').forEach(b=>b.onclick=()=>{const c=b.dataset.c,on=!sel.has(c);on?sel.add(c):sel.delete(c);b.setAttribute('aria-pressed',on)});
+  $('#chk').onclick=()=>{let bad=0;$$('[data-c]').forEach(b=>{b.disabled=true;b.style.opacity=1;const c=b.dataset.c,s=sel.has(c),y=key.includes(c);if(s&&y)b.className='ok';else if(s){b.className='bad';bad++}else if(y){b.className='miss';bad++}});err+=bad;
+   $('#msg').textContent=bad?`Grešaka: ${bad}. Crveno je višak, isprekidano je propušteno.`:'Sve tačno.';const c=$('#chk'),n=c.cloneNode();n.textContent=i<3?'Dalje':'Rezultat';c.replaceWith(n);n.onclick=()=>{i++;i<4?step():end()}}};
+ const end=()=>{if(!err&&!S.done.includes(e.id)){S.done.push(e.id);save()}
+  vezba(e.id);const p=document.createElement('p');p.className='note';p.innerHTML=`<b>${err?`Ukupno grešaka: ${err}.`:'Bez greške! Vežba je označena kao savladana.'}</b> Ispod je cela analiza. Sada naglas reci polazište i pripoj svakog agonista, pa proveri.`;$('.ex').before(p);scrollTo(0,0)};step()}
+
+const gopt=(l=P().m)=>`<option value="">Sve grupe</option>${Object.entries(GROUPS).filter(([k])=>l.some(i=>M[i].g===k)).map(([k,v])=>`<option value="${k}" ${S.grp===k?'selected':''}>${v}</option>`).join('')}`;
+function misici(){if(S.grp&&!P().m.some(i=>M[i].g===S.grp))S.grp='';const ids=P().m.filter(i=>!S.grp||M[i].g===S.grp);main.innerHTML=`<h2>${P().n}: mišići</h2><p class="mut">Polazište i pripoj imaju samo mišići koji su agonisti u nekoj vežbi. Ostali imaju sliku i funkciju.</p>${pdfB()}<div class="row" style="margin-top:12px"><label for="grp">Grupa</label><select id="grp">${gopt()}</select></div><div class="grid">${ids.map(i=>`<button class="tile m" data-m="${i}"><img loading="lazy" src="/anatomija-k7m4x9q2/img/${i}-b.jpg" alt=""><span>${M[i].n}<small>${M[i].sr}${P().ag.includes(i)?'<br><b>Agonist</b>':''}</small></span></button>`).join('')}</div>
+${S.part==='kra'?`<p class="note"><b>M. supinator</b> i <b>m. flexor digitorum profundus</b> javljaju se u vežbi 12, ali nisu posebno obrađeni u prezentaciji. Supinator okreće dlan nagore, a flexor digitorum profundus savija prste i održava hvat. Noge su u kaudalnom delu.</p>`:`<p class="note"><b>M. fibularis tertius</b> se javlja u vežbi 12, ali nije posebno obrađen u prezentaciji. Tamo je sinergist: pomaže dorzalnu fleksiju i everziju stopala.</p>`}`;$('#grp').onchange=e=>{S.grp=e.target.value;save();misici()}}
+
+let deck=[],pos=0;
+function kartice(re=true){const AG=P().cards;if(S.grp&&!AG.some(i=>M[i].g===S.grp))S.grp='';const kn=S.known.filter(i=>AG.includes(i)).length;if(re){deck=shuffle(AG.filter(i=>(!S.grp||M[i].g===S.grp)&&(!S.only||!S.known.includes(i))));pos=0}
+ const top=`<div class="row"><h2>${P().n}: kartice</h2><select id="grp" aria-label="Grupa">${gopt(AG)}</select><button id="only" aria-pressed="${S.only}">${S.only?'Prikaži sve':'Samo one koje ne znam'}</button><button id="rs">Poništi napredak</button></div><p class="mut">Mišići koji su agonisti u vežbama. Znaš ${kn} od ${AG.length}.</p><div class="bar"><i style="width:${kn/AG.length*100}%"></i></div>`;
+ const id=deck[pos];main.innerHTML=top+(id?`<div class="card"><p class="mut">Kartica ${pos+1} od ${deck.length}</p><div id="face"><img class="bl" src="/anatomija-k7m4x9q2/img/${id}-b.jpg" alt="Obojeni mišić"><h3 style="margin-top:12px">Koji je ovo mišić? Reci polazište, pripoj i funkciju.</h3><p class="mut">Ako ima više boja, to su delovi mišića.</p><div class="row"><button class="p" id="flip">Okreni</button></div></div></div>`:`<div class="card"><h3>${S.only&&kn?'Nema više kartica koje ne znaš u ovoj grupi.':'Prošao si sve kartice.'}</h3><div class="row"><button class="p" id="again">Ponovo</button></div></div>`);
+ $('#grp').onchange=e=>{S.grp=e.target.value;save();kartice()};$('#only').onclick=()=>{S.only=!S.only;save();kartice()};$('#rs').onclick=()=>{S.known=S.known.filter(i=>!AG.includes(i));save();kartice()};
+ if(!id){$('#again').onclick=()=>{S.only=false;save();kartice()};return}
+ $('#flip').onclick=()=>{const m=M[id];$('#face').innerHTML=`<h2>${m.n}</h2><p class="mut">${m.sr}</p><img src="/anatomija-k7m4x9q2/img/${id}.jpg" alt="${m.n}" style="margin:10px auto">${dlOf(m)}<div class="row"><button id="no">Ne znam još</button><button class="p" id="yes">Znam</button></div>`;
+  const nx=y=>{S.known=S.known.filter(x=>x!==id);if(y)S.known.push(id);save();pos++;kartice(false)};$('#yes').onclick=()=>nx(1);$('#no').onclick=()=>nx(0);$('#yes').focus({preventScroll:true})}}
+
+const norm=s=>s.toLowerCase().replace(/đ/g,'dj').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const AD='(?:add?u[ck]tor\\w*)(?:(?!exten|ekst|flex|fleks|fibul|peron|\\n).){0,40}',FB='(?:fibular\\w*|perone\\w*)';
+const RX={ilio:'ilio\\s*psoas|psoas|iliacus',gmax:'maximus|maksimus',gmed:'medius|medijus',gmin:'minimus',tfl:'\\btensor|\\btenzor|\\btfl\\b',sart:'sartori|krojack',quad:'quadri?ceps|kvadriceps|cetvoroglav',rf:'rectus fem|rektus fem',bf:'biceps fem|hamstring|zadnj\\w* loz',st:'semitend|poluzil|hamstring|zadnj\\w* loz',sm:'semimem|poluopn|hamstring|zadnj\\w* loz',pect:'pe[ck]tine',amag:AD+'magnus',alon:AD+'longus',abre:AD+'brevis',grac:'gracilis',tiba:'tibialis ant',tibp:'tibialis post|tibialis ant\\w*( i |,| et )\\s*post',edl:'extensor dig|ekstenzor dig',ehl:'extensor hal|ekstenzor hal',gast:'gastro[ck]?nem|triceps sur',sol:'soleus|triceps sur',plan:'plantaris',popl:'poplite',fdl:'flexor dig|fleksor dig',fhl:'flexor hal|fleksor hal',fib:FB+'\\b(?!\\s*tertius)',ft:FB+'\\s*tertius',es:'erector|erektor',ra:'rectus abd|rektus abd',ob:'obli[qk]',tra:'transvers',trap:'trapez',rho:'omboid',delt:'deltoid',ql:'quadratus lum|kvadratus lum',mult:'multifid',fore:'podlaktic|\\bsake|\\bsaka',intr:'intrinz|intrins',
+pmaj:'pe[ck]toral\\w*\\s+(min\\w*\\s*(i|et|,)\\s*)?maj|veliki grudni',pmin:'pe[ck]toral\\w*\\s+(maj\\w*\\s*(i|et|,)\\s*)?min|mali grudni',serr:'serrat|serat',lev:'levator',lat:'lat+is+imus|siroki ledj',supra:'supraspin|nadgreb|rotator',infra:'infraspin|podgreb|rotator',subs:'subs[ck]apul|podlopat|rotator',
+tmin:'teres\\s+(maj\\w*\\s*(i|et|,)\\s*)?min|rotator',tmaj:'teres\\s+(min\\w*\\s*(i|et|,)\\s*)?maj',rma:'omboid\\w*(?!\\w*\\s+min)|omboid\\w*\\s+min\\w*\\s*(i|et|,)\\s*maj',rmi:'omboid\\w*(?!\\w*\\s+maj)|omboid\\w*\\s+maj\\w*\\s*(i|et|,)\\s*min',
+bb:'\\bbiceps(?!\\s*fem)|dvoglavi misic nad',brach:'\\bbra[ch]+i?j?alis',corb:'[ck]ora[ck]obra',brad:'bra[ch]+i[jo]*\\s*-?radial',tri:'\\btriceps(?!\\s*sur)|troglavi misic nad',anc:'an[ck]one',
+fcr:'fle[xk]s?or\\s+[ck]arpi\\s+(uln\\w*\\s*(i|et|,)\\s*)?radial',fcu:'fle[xk]s?or\\s+[ck]arpi\\s+(radial\\w*\\s*(i|et|,)\\s*)?uln',pal:'palmaris',fds:'digitorum\\s+(prof\\w*\\s*(i|et|,)\\s*)?superf',fdp:'digitorum\\s+(superf\\w*\\s*(i|et|,)\\s*)?prof',
+pter:'pronator\\w*\\s+(quad\\w*\\s*(i|et|,)\\s*)?teres',pq:'pronator\\w*\\s+(teres\\s*(i|et|,)\\s*)?(quadr|kvadr)',ecrl:'(extensor|ekstenzor)\\s+[ck]arpi\\s+radialis\\s+(brev\\w*\\s*(i|et|,)\\s*)?long',ecrb:'(extensor|ekstenzor)\\s+[ck]arpi\\s+radialis\\s+(long\\w*\\s*(i|et|,)\\s*)?brev',ecu:'(extensor|ekstenzor)\\s+[ck]arpi\\s+uln',edig:'(extensor|ekstenzor)\\s+dig\\w*(?!\\w*\\s+long)',epl:'pollicis',sup:'\\bsupinator',scm:'sterno\\s*cl|\\bscm\\b',plat:'platys',ice:'intercostales\\s+ext',ici:'intercostales\\s+int'};
+for(const k in RX)RX[k]=new RegExp(RX[k],'s');
+const uni={};for(const p in PARTS)uni[p]=new Set([...PARTS[p].m,...PARTS[p].e.flatMap(e=>Object.values(e.r).flat().map(x=>x[0]))]);
+const BARE=/\bbiceps|dvoglav/;
+const hit=(t,p)=>{t=norm(t);return Object.keys(RX).filter(k=>uni[p].has(k)&&(RX[k].test(t)||(k==='bf'&&p==='kau'&&BARE.test(t))))};
+function simulacija(){const s=S.sim;if(!s){main.innerHTML=`<h2>Simulacija kolokvijuma</h2><p style="margin-top:10px;max-width:62ch">Dobijaš nasumične vežbe i pišeš odgovor kao na kolokvijumu. Na kraju vidiš koje si mišiće pogodio, a koje propustio.</p><div class="row" style="margin-top:18px"><label for="scope">Vežbe iz</label><select id="scope"><option value="kra">kranijalnog dela</option><option value="kau">kaudalnog dela</option><option value="all">oba dela</option></select></div><div class="row" style="margin-top:12px"><button class="p" data-q="4">4 vežbe</button><button class="p" data-q="5">5 vežbi</button><button data-q="1">Samo 1 za zagrevanje</button></div>`;
+  $('#scope').value=S.part;$$('[data-q]').forEach(b=>b.onclick=()=>{S.sim={k:shuffle(($('#scope').value==='all'?ALL:PARTS[$('#scope').value].e).map(e=>e.id)).slice(0,+b.dataset.q),v:{},t:Date.now(),d:0};save();simulacija();scrollTo(0,0)});return}
+ const F={z:'Zglobovi i pokreti',...R,p:'Polazišta i pripoji agonista'};
+ main.innerHTML=`<h2>Simulacija kolokvijuma</h2><p class="mut" id="tm"></p>${s.k.map((k,i)=>{const e=byId[k];return `<section class="q"><h3>${i+1}. ${e.t} (${e.en})</h3><img src="/anatomija-k7m4x9q2/img/${e.img}.jpg" alt="${e.t}">${Object.keys(F).map(f=>{const id=`s${k}-${f}`;return `<label for="${id}">${F[f]}</label><textarea id="${id}" rows="${f==='p'?4:2}" ${s.d?'readonly':''}></textarea>${s.d?`<div class="res" id="r-${id}"></div>`:''}`}).join('')}${s.d?chk(e):''}</section>`}).join('')}<div class="row"><button class="p" id="fin">${s.d?'Nova simulacija':'Predaj i proveri'}</button>${s.d?'':'<button id="quit">Odustani</button>'}</div>`;
+ $$('textarea').forEach(t=>{t.value=s.v[t.id]||'';t.oninput=()=>{s.v[t.id]=t.value;save()}});
+ $('#fin').onclick=()=>{if(s.d)S.sim=null;else s.d=Date.now();save();simulacija();scrollTo(0,0)};if($('#quit'))$('#quit').onclick=()=>{S.sim=null;save();simulacija()};
+ if(!s.d){$('#tm').textContent='Odgovori se čuvaju dok pišeš. Dovoljna su latinska imena mišića; za zadnju ložu možeš napisati i „hamstrings“.';return}
+ let ok=0,all=0;s.k.forEach(k=>{const e=byId[k],pt=e.id[0]==='c'?'kra':'kau';$(`#r-s${k}-z`).innerHTML=e.mv.map(m=>`<div><b>${m[0]}:</b> ${m[1].toLowerCase()} (${m[2]})</div>`).join('');
+  $(`#r-s${k}-p`).innerHTML=e.a.map(x=>`<div style="margin-bottom:8px"><b>${M[x[0]].n}</b>${parts(M[x[0]].o).replace('<div>','<div>Polazište: ')}${parts(M[x[0]].i).replace('<div>','<div>Pripoj: ')}</div>`).join('');
+  for(const f in R){const key=[...new Set(e.r[f].map(x=>x[0]))],h=hit(s.v[`s${k}-${f}`]||'',pt),g=key.filter(x=>h.includes(x)),m=key.filter(x=>!h.includes(x)),ex=h.filter(x=>!key.includes(x)&&!(x==='quad'&&key.includes('rf')));ok+=g.length;all+=key.length;const L=a=>a.map(nm).join(', ');
+   $(`#r-s${k}-${f}`).innerHTML=(g.length?`<div class="g"><b>Tačno:</b> ${L(g)}</div>`:'')+(m.length?`<div class="b"><b>Nedostaje:</b> ${L(m)}</div>`:'')+(ex.length?`<div><b>Nije u ovoj ulozi na slajdovima:</b> ${L(ex)}</div>`:'')}});
+ $('#tm').innerHTML=`<b>Pogođeno ${ok} od ${all} uloga mišića, za ${Math.max(1,Math.round((s.d-s.t)/60000))} min.</b> Polazišta, pripoje i pokrete uporedi sam sa rešenjem.`}
+
+function go(){if(dlg.open)dlg.close();const h=location.hash.slice(1)||'vezbe',m=h.match(/^vezba-(c?\d+)$/),v={vezbe,misici,kartice,simulacija};
+ if(m&&byId[m[1]]){S.part=m[1][0]==='c'?'kra':'kau';save()}
+ $$('#sw button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===S.part));
+ $$('#nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+(m?'vezbe':v[h]?h:'vezbe')));
+ m&&byId[m[1]]?vezba(m[1]):h==='kartice'?kartice():(v[h]||vezbe)();scrollTo(0,0)}
+$$('#sw button').forEach(b=>b.onclick=()=>{S.part=b.dataset.p;save();/^#vezba-/.test(location.hash)?location.hash='vezbe':go()});
+addEventListener('hashchange',go);go();
+}
+</script></body></html>

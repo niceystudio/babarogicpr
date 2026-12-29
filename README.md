@@ -21,3 +21,8 @@ npm run build   # gotov sajt u out/
 
 Kada se doda domen, u Vercelu postaviti `NEXT_PUBLIC_SITE_URL=https://tvoj-domen.rs`
 (koristi se za kanonske adrese, sitemap i Open Graph).
+
+## Materijali za učenje (samo preko linka)
+
+`public/anatomija-k7m4x9q2/` je samostalan mini-sajt (HTML, slike, PDF). Namerno nije u navigaciji ni u sitemapu, a
+`vercel.json` mu dodaje zabranu indeksiranja. Ne dodavati ga u `robots.txt`: pretraživač tada ne bi video tu zabranu.

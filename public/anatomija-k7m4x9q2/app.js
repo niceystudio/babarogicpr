@@ -14,7 +14,7 @@ const dlOf=(m,f=1,p=1)=>`<dl>${p?`<dt>Polazište</dt><dd>${parts(m.o)}</dd><dt>Z
 const mvT=e=>`<table class="mv"><tr><th>Zglob</th><th>Pokret</th><th>Glavni pokretač</th></tr>${e.mv.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</table>`;
 const legs=e=>e.a.map(x=>x[0]);
 const chk=e=>e.pr?`<aside class="chk"><h3>Proveri sa profesorom</h3>${e.pr.map(t=>`<p>${t}</p>`).join('')}</aside>`:'';
-const pdfB=()=>`<div class="row" style="margin-top:14px"><a class="pdf" href="/anatomija-k7m4x9q2/pdf/${P().pdf}" download="${P().pdf}">Skini i odštampaj PDF</a><span class="mut pdfm" role="status">${P().n}, A4, broj strana: ${P().pp}</span></div>`;
+const pdfB=()=>`<div class="row" style="margin-top:14px"><a class="pdf" href="/anatomija-k7m4x9q2/pdf/${P().pdf}" target="_blank" rel="noopener">Otvori PDF skriptu<span class="sr"> (novi tab)</span></a><span class="mut pdfm" role="status">${P().n}, A4, broj strana: ${P().pp}</span></div>`;
 const tech=e=>`<section class="tech" id="tech"><h2>Kako se izvodi</h2><dl>${Object.keys(TK).map(k=>`<dt>${TK[k]}</dt><dd>${e.tk[k]}</dd>`).join('')}</dl><details><summary>Prikaži primer opisa</summary><p>${e.tk.ex}</p><p class="mut">Ovo je samo primer. Na kolokvijumu opiši svojim rečima, po istih pet tačaka.</p></details></section>`;
 const li=g=>{const l=label(g);return `<li>${l.m.map(([id,n],j)=>{const c=j<l.m.length-1?',':'';return M[base(id)]?`<button data-m="${base(id)}">${n}${c}</button>`:`<b>${n}${c}</b>`}).join(' ')}<span>${l.same?`<b>${l.same}</b>: `:''}${g.d}</span></li>`};
 const rolesH=e=>`<div class="roles">${Object.keys(R).map(k=>`<section class="role ${k}"><h3>${R[k]}</h3><ul>${merge(e.r[k]).map(li).join('')}</ul></section>`).join('')}</div>`;

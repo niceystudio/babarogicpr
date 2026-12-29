@@ -111,7 +111,8 @@ const EK = [
     sy: [['anc', 'pomaže tricepsu u završnoj fazi ekstenzije, stabilizuje lakat']],
     tt: [['delt', 'drži nadlakticu iznad glave, stabilizuje rame', 'srednji i prednji deo'], ...cuff('sprečava rotaciju i pomeranje humerusa'), ['trap', 'drži lopaticu stabilnom pri podignutoj ruci', 'gornji i donji deo'], ['serr', 'drži lopaticu stabilnom pri podignutoj ruci'], ['es', 'sprečava preveliku lumbalnu ekstenziju'], ['tra', 'stabilizuju trup i karlicu'], ['ob', 'stabilizuju trup i karlicu'], ['ra', 'stabilizuju trup i karlicu']],
     an: 'Pokret se izvodi samo u zglobu lakta, dok nadlaktica miruje iznad glave. Pri podizanju bučice m. triceps brachii koncentrično vrši ekstenziju lakta, a pri spuštanju radi ekscentrično. Antagonisti su fleksori lakta.',
-    w: 'Obrnuto od biceps pregiba: triceps je sada agonist, a fleksori lakta antagonisti. Duga glava polazi sa lopatice, pa je ruka iznad glave dodatno isteže.' },
+    w: 'Obrnuto od biceps pregiba: triceps je sada agonist, a fleksori lakta antagonisti. Duga glava polazi sa lopatice, pa je ruka iznad glave dodatno isteže.',
+    pr: ['Slajd 79 opisuje stojeći položaj i bučicu u obe ruke, a na slici se sedi i radi jednom rukom. Pitaj koju varijantu treba opisati.'] },
   { t: 'Sklek', en: 'Push up', s: '80–82',
     mv: [['Rame', 'Horizontalna adukcija i fleksija', 'M. pectoralis major, m. deltoideus (prednji deo)'], ['Lakat', 'Ekstenzija', 'M. triceps brachii']],
     a: [['pmaj', 'horizontalna adukcija nadlaktice, doprinosi fleksiji ramena'], ['tri', 'ekstenzija lakta'], ['delt', 'horizontalna adukcija i fleksija ramena', 'prednja vlakna']],
@@ -202,8 +203,8 @@ EK.forEach(e => { e.id = 'c' + e.k; e.img = 'c' + e.k; });
 const ALL = [...EK, ...E], byId = Object.fromEntries(ALL.map(e => [e.id, e]));
 const agOf = l => Object.keys(M).filter(i => l.some(e => e.a.some(x => x[0] === i)));
 const PARTS = {
-  kra: { n: 'Kranijalni deo', pdf: 'skripta-kranijalni-deo.pdf', pp: 24, e: EK, m: Object.keys(M).filter(i => KRA_GROUPS.includes(M[i].g)), ag: agOf(EK) },
-  kau: { n: 'Kaudalni deo', pdf: 'skripta-kaudalni-deo.pdf', pp: 19, e: E, m: Object.keys(M).filter(i => !KRA_GROUPS.includes(M[i].g)), ag: agOf(E) }
+  kra: { n: 'Kranijalni deo', pdf: 'skripta-kranijalni-deo.pdf', pp: 27, e: EK, m: Object.keys(M).filter(i => KRA_GROUPS.includes(M[i].g)), ag: agOf(EK) },
+  kau: { n: 'Kaudalni deo', pdf: 'skripta-kaudalni-deo.pdf', pp: 22, e: E, m: Object.keys(M).filter(i => !KRA_GROUPS.includes(M[i].g)), ag: agOf(E) }
 };
 for (const p of Object.values(PARTS)) p.cards = p.ag.filter(i => p.m.includes(i));
 // spaja uzastopne mišiće sa istim opisom u jednu stavku

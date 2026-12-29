@@ -24,5 +24,7 @@ Kada se doda domen, u Vercelu postaviti `NEXT_PUBLIC_SITE_URL=https://tvoj-domen
 
 ## Materijali za učenje (samo preko linka)
 
-`public/anatomija-k7m4x9q2/` je samostalan mini-sajt (HTML, slike, PDF). Namerno nije u navigaciji ni u sitemapu, a
-`vercel.json` mu dodaje zabranu indeksiranja. Ne dodavati ga u `robots.txt`: pretraživač tada ne bi video tu zabranu.
+Stranica `app/anatomija-k7m4x9q2/` koristi zaglavlje, futer, temu i boje sajta, a sadržaj i logika su u
+`public/anatomija-k7m4x9q2/` (`data*.js`, `izvodjenje.js`, `app.js`, slike u WebP formatu, PDF skripte). Namerno nije u
+navigaciji ni u sitemapu, a `vercel.json` joj dodaje zabranu indeksiranja. Ne dodavati je u `robots.txt`: pretraživač tada
+ne bi video tu zabranu.

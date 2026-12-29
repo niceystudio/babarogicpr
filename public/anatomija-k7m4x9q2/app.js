@@ -3,6 +3,8 @@
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],main=$('#main'),dlg=$('#dlg');
 // Pri promeni prikaza vraća na početak sadržaja, ne na vrh cele stranice
 const toTop=()=>{const y=$('#ana-top').getBoundingClientRect().top+scrollY;if(scrollY>y)scrollTo(0,y)};
+// Posle „Znam“ i „Ne znam još“: vrh nove kartice dolazi odmah ispod trake sa karticama
+const toCard=()=>scrollTo(0,$('.card').getBoundingClientRect().top+scrollY-$('.ana-bar').offsetHeight-12);
 const KEY='anatomija-kaudalni-v1';let S={known:[],done:[],sim:null,grp:'',only:false,part:'kra'};
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 S.done=S.done.map(String);if(!PARTS[S.part])S.part='kra';const P=()=>PARTS[S.part];
@@ -49,7 +51,7 @@ function kartice(re=true){const AG=P().cards;if(S.grp&&!AG.some(i=>M[i].g===S.gr
  $('#grp').onchange=e=>{S.grp=e.target.value;save();kartice()};$('#only').onclick=()=>{S.only=!S.only;save();kartice()};$('#rs').onclick=()=>{S.known=S.known.filter(i=>!AG.includes(i));save();kartice()};
  if(!id){$('#again').onclick=()=>{S.only=false;save();kartice()};return}
  $('#flip').onclick=()=>{const m=M[id];$('#face').innerHTML=`<h2>${m.n}</h2><p class="mut">${m.sr}</p><img src="/anatomija-k7m4x9q2/img/${id}.webp" alt="${m.n}" style="margin:10px auto">${dlOf(m)}<div class="row"><button id="no">Ne znam još</button><button class="p" id="yes">Znam</button></div>`;
-  const nx=y=>{S.known=S.known.filter(x=>x!==id);if(y)S.known.push(id);save();pos++;kartice(false)};$('#yes').onclick=()=>nx(1);$('#no').onclick=()=>nx(0);$('#yes').focus({preventScroll:true})}}
+  const nx=y=>{S.known=S.known.filter(x=>x!==id);if(y)S.known.push(id);save();pos++;kartice(false);toCard()};$('#yes').onclick=()=>nx(1);$('#no').onclick=()=>nx(0);$('#yes').focus({preventScroll:true})}}
 
 const norm=s=>s.toLowerCase().replace(/đ/g,'dj').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const AD='(?:add?u[ck]tor\\w*)(?:(?!exten|ekst|flex|fleks|fibul|peron|\\n).){0,40}',FB='(?:fibular\\w*|perone\\w*)';
